@@ -3,968 +3,1902 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JHOMAR | Nike, Adidas, Caterpillar, Reebok & Puma en Huancavelica</title>
-  <meta name="description" content="Tienda multimarca oficial en Huancavelica: Nike, Adidas, Caterpillar, Reebok y Puma. Compra online con Yape, Plin o BCP al 916284783 y recibe hoy mismo." />
-  
-  <!-- Tipografías estilo Nike (Oswald + Inter) -->
+  <title>JHOMAR | Tienda Oficial de Zapatillas — Av. Celestino Manchego Muñoz 455, Huancavelica</title>
+  <meta name="description" content="Tienda JHOMAR en Av. Celestino Manchego Muñoz 455, Huancavelica. Zapatillas Puma, Caterpillar, Reebok, Hi-Tec, Nike y Adidas desde S/ 180.00. Envíos a todo el Perú." />
+
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-  
-  <!-- Iconos Lucide & Tailwind CSS -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Oswald', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              accent: '#FF4D00',
-              neon: '#CCFF00',
-              dark: '#06070a'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO (SLATE TWILIGHT + IDENTIDAD TEXTIL HUANCAVELICA)
+       ========================================================================== */
+    :root {
+      --bg-base: #1E242B;
+      --bg-elevated: #252D36;
+      --bg-surface: #2C3540;
+      --glass-bg: rgba(44, 53, 64, 0.56);
+      --glass-strong: rgba(26, 32, 39, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-hover: rgba(6, 182, 212, 0.6);
+
+      /* Paleta Cyber-Andina */
+      --accent-cochinilla: #FF3355;   /* Rojo cochinilla neón */
+      --accent-ichu: #FACC15;         /* Amarillo ichu eléctrico */
+      --accent-choclococha: #06B6D4;  /* Turquesa laguna Choclococha */
+      --accent-whatsapp: #25D366;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+      --shadow-deep: 0 22px 48px -12px rgba(10, 14, 20, 0.58);
+    }
+
+    /* ==========================================================================
+       2. RESET Y ATMÓSFERA LUMÍNICA
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #06070a;
-      color: #f8fafc;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(6, 182, 212, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(255, 51, 85, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(250, 204, 21, 0.08) 0%, transparent 50%),
+        linear-gradient(160deg, #1E242B 0%, #252D36 52%, #2C3540 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Luces ambientales para el efecto Glassmorphism */
-    .ambient-glow-1 {
-      position: fixed;
-      top: -15%;
-      left: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(255, 77, 0, 0.2) 0%, rgba(6, 7, 10, 0) 70%);
-      filter: blur(70px);
-      z-index: -1;
-      pointer-events: none;
-    }
-    .ambient-glow-2 {
-      position: fixed;
-      bottom: -10%;
-      right: -10%;
-      width: 650px;
-      height: 650px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(6, 7, 10, 0) 70%);
-      filter: blur(80px);
-      z-index: -1;
-      pointer-events: none;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    /* Sistema Glassmorphism Pro */
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Guarda Geométrica Textil Andina (Huancavelica) */
+    .andean-border {
+      height: 6px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6' viewBox='0 0 48 6'%3E%3Cpath d='M0 3h6V0h12v3h6v3h12V3h6V0h6' fill='none' stroke='%2306B6D4' stroke-width='1.5' opacity='0.8'/%3E%3Crect x='11' y='2' width='2' height='2' fill='%23FF3355'/%3E%3Crect x='35' y='2' width='2' height='2' fill='%23FACC15'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* ==========================================================================
+       3. SUPERFICIES GLASSMORPHISM
+       ========================================================================== */
     .glass {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-deep);
     }
-    .glass-nav {
-      background: rgba(10, 12, 18, 0.82);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+
+    /* ==========================================================================
+       4. CINTILLO DE UBICACIÓN Y HEADER FLOTANTE
+       ========================================================================== */
+    .top-bar {
+      background: rgba(20, 25, 32, 0.9);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding: 8px 0;
     }
-    .glass-modal {
-      background: rgba(14, 16, 24, 0.92);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
+
+    .altitude-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--accent-ichu);
+      letter-spacing: 0.03em;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      margin: 12px auto 0;
+      max-width: 1280px;
+      padding: 0 20px;
+    }
+
+    .nav-container {
+      background: rgba(32, 39, 48, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 16px 36px rgba(10, 14, 20, 0.45);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-cochinilla), #D92648);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.22rem;
+      color: #F8FAFC;
+      box-shadow: 0 6px 18px rgba(255, 51, 85, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-choclococha);
+      display: block;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a, .nav-links button {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover, .nav-links button:hover {
+      color: var(--accent-choclococha);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.24), rgba(255, 51, 85, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-choclococha);
+    }
+
+    .cart-badge {
+      background: var(--accent-cochinilla);
+      color: #F8FAFC;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       5. HERO DISRUPTIVO CON SEDE FÍSICA AV. CELESTINO MANCHEGO MUÑOZ 455
+       ========================================================================== */
+    .hero {
+      padding: 34px 0 48px;
+    }
+
+    .hero-card {
+      border-radius: 28px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 46px;
+      }
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67E8F9;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--accent-ichu), var(--accent-cochinilla));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 570px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cochinilla), #E11D48);
+      color: #F8FAFC;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(255, 51, 85, 0.36);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(255, 51, 85, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent-choclococha);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Vitrina Destacada con Fondo Blanco Estudio Limpio */
+    .hero-showcase {
+      background: linear-gradient(145deg, rgba(30, 36, 43, 0.78), rgba(44, 53, 64, 0.48));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .showcase-img-frame {
+      background: #F8FAFC;
+      border-radius: 16px;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .showcase-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.45s ease;
+    }
+
+    .hero-showcase:hover .showcase-img-frame img {
+      transform: scale(1.05);
+    }
+
+    /* Barra de Marcas */
+    .brand-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .brand-strip { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .brand-chip {
+      background: rgba(44, 53, 64, 0.52);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 13px 10px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .brand-chip:hover {
+      border-color: var(--accent-choclococha);
+      background: rgba(6, 182, 212, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .brand-chip strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      display: block;
+    }
+
+    .brand-chip span {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       6. FILTROS MULTICRITERIO Y CATÁLOGO REAL
+       ========================================================================== */
+    .catalog-section {
+      padding: 24px 0 64px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-choclococha);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .filters-bar {
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .filters-bar {
+        grid-template-columns: 1.4fr repeat(4, 1fr);
+      }
+    }
+
+    .filter-control {
+      background: rgba(30, 36, 43, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s ease;
+    }
+
+    .filter-control:focus {
+      border-color: var(--accent-choclococha);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
     .product-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
     }
+
     .product-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(255, 77, 0, 0.5);
-      box-shadow: 0 24px 48px -16px rgba(255, 77, 0, 0.22);
+      border-color: var(--glass-border-hover);
     }
 
-    /* Scrollbar estilizada */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #06070a; }
-    ::-webkit-scrollbar-thumb { background: #272b38; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #FF4D00; }
+    .card-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-brand {
+      background: #F1F5F9;
+      color: #1E242B;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-quality {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quality-original {
+      background: rgba(6, 182, 212, 0.2);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+    }
+
+    .quality-aaa {
+      background: rgba(250, 204, 21, 0.18);
+      color: #FDE047;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+    }
+
+    /* Contenedor de Imagen Adaptado a Fotos de Estudio y Reales */
+    .card-img-wrap {
+      position: relative;
+      height: 225px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #F8FAFC;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .card-img-wrap.photo-cover {
+      background: rgba(30, 36, 43, 0.7);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      transition: transform 0.45s ease;
+    }
+
+    .card-img-wrap.photo-cover img {
+      object-fit: cover;
+      padding: 0;
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .terrain-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(30, 36, 43, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stock-real-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-cochinilla);
+      color: #F8FAFC;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .product-style {
+      font-size: 0.72rem;
+      color: var(--accent-choclococha);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin: 2px 0 6px;
+      cursor: pointer;
+    }
+
+    .product-name:hover {
+      color: var(--accent-choclococha);
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .price-current {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-ichu);
+    }
+
+    .price-old {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .sizes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sizes-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .size-guide-link {
+      font-size: 0.7rem;
+      color: var(--accent-choclococha);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .sizes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .size-btn {
+      width: 35px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(30, 36, 43, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .size-btn:hover {
+      border-color: var(--accent-choclococha);
+    }
+
+    .size-btn.selected {
+      background: var(--accent-cochinilla);
+      border-color: var(--accent-cochinilla);
+      color: #F8FAFC;
+      box-shadow: 0 4px 12px rgba(255, 51, 85, 0.4);
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      background: #F1F5F9;
+      color: #1E242B;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--accent-choclococha);
+      color: #0F172A;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       7. SECCIÓN DE TIENDA FÍSICA (AV. CELESTINO MANCHEGO MUÑOZ 455) Y GARANTÍA
+       ========================================================================== */
+    .trust-section {
+      padding: 36px 0 64px;
+    }
+
+    .store-banner {
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    @media (min-width: 820px) {
+      .store-banner {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 34px 40px;
+      }
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .trust-card {
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .trust-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .trust-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .trust-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. CARRITO DESLIZANTE (DRAWER) Y MODALES
+       ========================================================================== */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 26, 0.76);
+      backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid var(--glass-border);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: rgba(44, 53, 64, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #F8FAFC;
+      padding: 4px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 36, 43, 0.85);
+      border-radius: 8px;
+      padding: 3px 8px;
+      margin-top: 6px;
+    }
+
+    .drawer-footer {
+      padding: 18px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(22, 27, 34, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .pay-pill {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(44, 53, 64, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .pay-pill.active {
+      border-color: var(--accent-ichu);
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--accent-ichu);
+    }
+
+    .btn-whatsapp-checkout {
+      width: 100%;
+      background: var(--accent-whatsapp);
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 15px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-whatsapp-checkout:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Modales (Vista Rápida & Guía de Tallas) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 16, 22, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      max-width: 760px;
+      width: 100%;
+      padding: 26px;
+      position: relative;
+      box-shadow: var(--shadow-deep);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(22, 27, 34, 0.96);
+      border: 1px solid var(--accent-choclococha);
+      color: var(--text-primary);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 70;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(20, 25, 32, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 40px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-accent selection:text-white">
+<body>
 
-  <div class="ambient-glow-1"></div>
-  <div class="ambient-glow-2"></div>
+  <!-- Guarda Cultural Huancavelicana -->
+  <div class="andean-border"></div>
 
-  <!-- Barra superior estilo Nike.com -->
-  <div class="bg-white/5 border-b border-white/10 text-[11px] text-gray-300 py-1.5 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4">
-        <span class="font-semibold text-white">DISTRIBUIDOR MULTIMARCA HUANCAVELICA</span>
-        <span class="hidden sm:inline text-gray-500">|</span>
-        <span class="hidden sm:inline">Nike • Adidas • Caterpillar • Reebok • Puma</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <button onclick="openSizeGuide()" class="hover:text-white underline transition">Guía de Tallas</button>
-        <span class="text-gray-500">|</span>
-        <a href="#pagos" class="hover:text-white transition">Pagos Yape / Plin / BCP: <strong class="text-brand-neon">916 284 783</strong></a>
-      </div>
+  <!-- Cinta Superior con Dirección Oficial -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="altitude-pill">📍 AV. CELESTINO MANCHEGO MUÑOZ 455 — HUANCAVELICA (3,660 M S. N. M.)</span>
+      <span>Recojo en Tienda • Contraentrega Gratis Huancavelica Centro • Envíos a todo el Perú</span>
     </div>
   </div>
 
-  <!-- Header Principal Glassmorphism -->
-  <header class="sticky top-0 z-40 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      
-      <!-- Logo JHOMAR -->
-      <a href="#" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-accent to-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/30 group-hover:scale-105 transition">
-          <span class="font-display font-bold text-xl tracking-tighter text-white">JH</span>
-        </div>
+  <!-- Navegación Glassmórfica Flotante -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-mark">JH</div>
         <div>
-          <span class="font-display text-2xl font-bold tracking-wider text-white block leading-none">JHOMAR</span>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400 block">Official Multi-Brand</span>
+          <span class="brand-title">JHOMAR</span>
+          <span class="brand-sub">Av. Manchego Muñoz 455</span>
         </div>
       </a>
 
-      <!-- Menú de Marcas (Navegación rápida estilo Nike) -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-gray-300">
-        <button onclick="quickSelectBrand('Todas')" class="hover:text-white transition">Ver Todo</button>
-        <button onclick="quickSelectBrand('Nike')" class="hover:text-brand-accent transition">Nike</button>
-        <button onclick="quickSelectBrand('Adidas')" class="hover:text-brand-accent transition">Adidas</button>
-        <button onclick="quickSelectBrand('Caterpillar')" class="hover:text-brand-accent transition">Caterpillar</button>
-        <button onclick="quickSelectBrand('Reebok')" class="hover:text-brand-accent transition">Reebok</button>
-        <button onclick="quickSelectBrand('Puma')" class="hover:text-brand-accent transition">Puma</button>
+      <nav class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <button onclick="filterByBrandShortcut('Puma')">Puma</button>
+        <button onclick="filterByBrandShortcut('Caterpillar')">CAT</button>
+        <button onclick="filterByBrandShortcut('Reebok')">Reebok</button>
+        <button onclick="filterByBrandShortcut('Hi-Tec')">Hi-Tec</button>
+        <button onclick="filterByBrandShortcut('Adidas')">Adidas</button>
+        <a href="#ubicacion">Ubicación</a>
       </nav>
 
-      <!-- Buscador + Favoritos + Carrito -->
-      <div class="flex items-center gap-2.5">
-        <div class="relative hidden md:block">
-          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="Buscar Nike, CAT, Puma..." 
-            class="glass text-sm text-white placeholder-gray-400 rounded-full pl-10 pr-4 py-2 w-52 xl:w-64 focus:outline-none focus:border-brand-accent transition"
-          />
-        </div>
-
-        <button onclick="toggleWishlistFilter()" id="wishlistBtn" title="Ver mis favoritos" class="relative glass hover:bg-white/10 p-2.5 rounded-full transition">
-          <i data-lucide="heart" class="w-5 h-5 text-white"></i>
-          <span id="wishCount" class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-        </button>
-
-        <button onclick="toggleCart()" title="Abrir bolsa de compras" class="relative glass hover:bg-white/10 p-2.5 rounded-full transition group">
-          <i data-lucide="shopping-bag" class="w-5 h-5 text-white group-hover:text-brand-accent transition"></i>
-          <span id="cartCount" class="absolute -top-1 -right-1 bg-brand-accent text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+      <div class="nav-actions">
+        <button class="cart-trigger" onclick="toggleCart(true)" aria-label="Abrir carrito de compras">
+          <span>🛒 Mi Pedido</span>
+          <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Editorial estilo Nike -->
-  <section class="relative pt-8 pb-14 lg:pt-14 lg:pb-20 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="glass rounded-[2rem] p-6 sm:p-10 lg:p-14 relative overflow-hidden border-white/15">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          
-          <div class="lg:col-span-6 space-y-6 z-10">
-            <div class="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-brand-neon">
-              <span class="w-2 h-2 rounded-full bg-brand-neon animate-ping"></span>
-              5 MARCAS TOP • STOCK REAL EN HUANCAVELICA
-            </div>
-            
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.94] text-white">
-              EL PODER DE LAS <br>
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-300 to-brand-accent">
-                5 GRANDES MARCAS.
-              </span>
-            </h1>
-            
-            <p class="text-gray-300 text-base sm:text-lg max-w-xl leading-relaxed">
-              Encuentra modelos originales y seleccionados de <strong>Nike, Adidas, Caterpillar, Reebok y Puma</strong> en un solo lugar. Pide en línea, paga con <strong>Yape, Plin o BCP</strong> y recíbelo hoy en Huancavelica.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3.5 pt-2">
-              <a href="#catalogo" class="bg-white text-black hover:bg-brand-accent hover:text-white font-bold px-7 py-3.5 rounded-full text-sm uppercase tracking-wider transition duration-300 flex items-center gap-2 shadow-xl">
-                Comprar Ahora
-                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-              </a>
-              <a href="https://wa.me/51916284783?text=Hola%20Tienda%20Jhomar,%20busco%20zapatillas%20de%20su%20catálogo%20multimarca." target="_blank" class="glass hover:bg-white/10 text-white font-semibold px-6 py-3.5 rounded-full text-sm flex items-center gap-2 transition">
-                <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
-                WhatsApp Directo
-              </a>
-            </div>
-          </div>
-
-          <!-- Showcase Interactivo Hero -->
-          <div class="lg:col-span-6 relative">
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-tr from-black/60 via-white/5 to-brand-accent/20 border border-white/10 p-6">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-white bg-black/50 px-3 py-1 rounded-full">Drop Destacado</span>
-                <span class="text-xs font-semibold text-brand-neon">Envío Express Hvca</span>
-              </div>
-              <img 
-                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=950&q=85" 
-                alt="Zapatillas Nike Edición Especial Jhomar" 
-                class="w-full h-72 sm:h-80 object-cover rounded-2xl my-3 shadow-2xl hover:scale-[1.03] transition duration-500"
-              />
-              <div class="flex items-center justify-between pt-2">
-                <div>
-                  <span class="text-[11px] uppercase tracking-widest text-brand-accent font-bold">NIKE RUNNING</span>
-                  <h2 class="font-display text-2xl font-bold text-white">NIKE AIR ZOOM PEGASUS</h2>
-                </div>
-                <button onclick="openProductModal(1)" class="bg-white/15 hover:bg-white hover:text-black text-white text-xs font-bold px-4 py-2.5 rounded-full transition">
-                  Ver Ficha
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Barra de Identidad de las 5 Marcas -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
-        <button onclick="quickSelectBrand('Nike')" class="glass hover:border-brand-accent/60 rounded-2xl py-4 px-4 flex flex-col items-center justify-center gap-1 transition group">
-          <span class="font-display text-xl font-bold tracking-wider text-white group-hover:text-brand-accent transition">NIKE</span>
-          <span class="text-[11px] text-gray-400">Running & Urban</span>
-        </button>
-        <button onclick="quickSelectBrand('Adidas')" class="glass hover:border-brand-accent/60 rounded-2xl py-4 px-4 flex flex-col items-center justify-center gap-1 transition group">
-          <span class="font-display text-xl font-bold tracking-wider text-white group-hover:text-brand-accent transition">ADIDAS</span>
-          <span class="text-[11px] text-gray-400">Originals & Sport</span>
-        </button>
-        <button onclick="quickSelectBrand('Caterpillar')" class="glass hover:border-brand-accent/60 rounded-2xl py-4 px-4 flex flex-col items-center justify-center gap-1 transition group">
-          <span class="font-display text-xl font-bold tracking-wider text-white group-hover:text-amber-400 transition">CATERPILLAR</span>
-          <span class="text-[11px] text-gray-400">Outdoor & Industrial</span>
-        </button>
-        <button onclick="quickSelectBrand('Reebok')" class="glass hover:border-brand-accent/60 rounded-2xl py-4 px-4 flex flex-col items-center justify-center gap-1 transition group">
-          <span class="font-display text-xl font-bold tracking-wider text-white group-hover:text-brand-accent transition">REEBOK</span>
-          <span class="text-[11px] text-gray-400">Classic & Training</span>
-        </button>
-        <button onclick="quickSelectBrand('Puma')" class="col-span-2 sm:col-span-1 glass hover:border-brand-accent/60 rounded-2xl py-4 px-4 flex flex-col items-center justify-center gap-1 transition group">
-          <span class="font-display text-xl font-bold tracking-wider text-white group-hover:text-brand-accent transition">PUMA</span>
-          <span class="text-[11px] text-gray-400">Motorsport & Street</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Catálogo Multimarca Avanzado -->
-  <section id="catalogo" class="py-12 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Barra de Herramientas y Filtros estilo Nike -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+  <!-- Hero Disruptivo -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card glass">
         <div>
-          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Catálogo Oficial Jhomar</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase mt-0.5">
-            Colección Multimarca <span id="resultsCount" class="text-gray-500 text-2xl font-normal">(10)</span>
-          </h2>
+          <div class="location-badge">📍 Tienda Física: Av. Celestino Manchego Muñoz 455, Huancavelica</div>
+          <h1 class="hero-title">
+            DOMINA LA ALTURA <br>
+            <span>CON ESTILO REAL.</span>
+          </h1>
+          <p class="hero-desc">
+            Visítanos en nuestra tienda principal de <strong>Av. Celestino Manchego Muñoz 455</strong> o pide online con entrega inmediata. Modelos reales de <strong>Puma, Caterpillar, Reebok, Hi-Tec, Adidas y Nike</strong> seleccionados para la ciudad y las rutas de Huancavelica.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn-primary">Ver Catálogo Real ↓</a>
+            <a href="https://wa.me/51916284783?text=Hola%20Tienda%20JHOMAR%20(Av.%20Celestino%20Manchego%20Mu%C3%B1oz%20455),%20quisiera%20consultar%20tallas%20disponibles." target="_blank" class="btn-secondary">💬 WhatsApp Directo</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">LOCAL PROPIO</div>
+              <div class="metric-label">Av. C. Manchego Muñoz 455</div>
+            </div>
+            <div>
+              <div class="metric-val">S/ 0.00</div>
+              <div class="metric-label">Recojo o Contraentrega HVCA</div>
+            </div>
+            <div>
+              <div class="metric-val">100%</div>
+              <div class="metric-label">Stock real verificado</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Controles de filtrado -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Filtro Marca -->
-          <select id="brandFilter" onchange="renderProducts()" class="glass text-white text-xs font-bold px-4 py-2.5 rounded-full focus:outline-none focus:border-brand-accent cursor-pointer bg-[#10121a]">
-            <option value="Todas">Marca: Todas (5)</option>
-            <option value="Nike">Nike</option>
-            <option value="Adidas">Adidas</option>
-            <option value="Caterpillar">Caterpillar (CAT)</option>
-            <option value="Reebok">Reebok</option>
-            <option value="Puma">Puma</option>
-          </select>
-
-          <!-- Filtro Estilo -->
-          <select id="categoryFilter" onchange="renderProducts()" class="glass text-white text-xs font-bold px-4 py-2.5 rounded-full focus:outline-none focus:border-brand-accent cursor-pointer bg-[#10121a]">
-            <option value="Todas">Estilo: Todos</option>
-            <option value="Urbanas">Urbanas / Lifestyle</option>
-            <option value="Running">Running / Deporte</option>
-            <option value="Outdoor">Outdoor / Trabajo Pesado</option>
-            <option value="Clásicas">Clásicas Retro</option>
-          </select>
-
-          <!-- Filtro Talla -->
-          <select id="sizeFilter" onchange="renderProducts()" class="glass text-white text-xs font-bold px-4 py-2.5 rounded-full focus:outline-none focus:border-brand-accent cursor-pointer bg-[#10121a]">
-            <option value="Todas">Talla: Todas</option>
-            <option value="38">Talla 38</option>
-            <option value="39">Talla 39</option>
-            <option value="40">Talla 40</option>
-            <option value="41">Talla 41</option>
-            <option value="42">Talla 42</option>
-            <option value="43">Talla 43</option>
-            <option value="44">Talla 44</option>
-          </select>
-
-          <!-- Ordenar por precio -->
-          <select id="sortFilter" onchange="renderProducts()" class="glass text-white text-xs font-bold px-4 py-2.5 rounded-full focus:outline-none focus:border-brand-accent cursor-pointer bg-[#10121a]">
-            <option value="featured">Ordenar: Destacados</option>
-            <option value="price-asc">Precio: Menor a Mayor</option>
-            <option value="price-desc">Precio: Mayor a Menor</option>
-          </select>
+        <div class="hero-showcase">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-quality quality-original">Stock Real en Tienda</span>
+            <span style="font-size:0.75rem; color:var(--accent-ichu); font-weight:700;">Av. Manchego Muñoz 455</span>
+          </div>
+          <div class="showcase-img-frame">
+            <img
+              src="./zap14.jpeg"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85';"
+              alt="Puma Suede XL White-Black disponible en JHOMAR Huancavelica"
+            />
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <span style="font-size:0.72rem; color:var(--accent-choclococha); font-weight:800; text-transform:uppercase;">Ingreso Destacado</span>
+              <h2 style="font-family:var(--font-display); font-size:1.25rem;">PUMA SUEDE XL WHITE / BLACK</h2>
+            </div>
+            <span style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--accent-ichu);">S/ 290.00</span>
+          </div>
         </div>
       </div>
 
-      <!-- Buscador Móvil -->
-      <div class="md:hidden mb-6 relative">
-        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input 
-          type="text" 
-          id="searchInputMobile" 
-          placeholder="Buscar por marca, modelo o color..." 
-          class="glass w-full text-sm text-white placeholder-gray-400 rounded-full pl-10 pr-4 py-2.5 focus:outline-none focus:border-brand-accent"
-        />
-      </div>
-
-      <!-- Grilla de Productos -->
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Renderizado dinámico JS -->
+      <!-- Accesos Directos a Marcas -->
+      <div class="brand-strip">
+        <button class="brand-chip" onclick="filterByBrandShortcut('Puma')">
+          <strong>PUMA</strong>
+          <span>Street & Suede XL</span>
+        </button>
+        <button class="brand-chip" onclick="filterByBrandShortcut('Caterpillar')">
+          <strong>CATERPILLAR</strong>
+          <span>Outdoor & Cuero</span>
+        </button>
+        <button class="brand-chip" onclick="filterByBrandShortcut('Reebok')">
+          <strong>REEBOK</strong>
+          <span>Classic & Jogger</span>
+        </button>
+        <button class="brand-chip" onclick="filterByBrandShortcut('Hi-Tec')">
+          <strong>HI-TEC</strong>
+          <span>Waterproof Trail</span>
+        </button>
+        <button class="brand-chip" onclick="filterByBrandShortcut('Adidas')">
+          <strong>ADIDAS</strong>
+          <span>Campus & Originals</span>
+        </button>
+        <button class="brand-chip" onclick="filterByBrandShortcut('Nike')">
+          <strong>NIKE</strong>
+          <span>Air & Running</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Sección Medios de Pago Oficiales (Yape, Plin, BCP) -->
-  <section id="pagos" class="py-16 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="glass rounded-3xl p-8 sm:p-12 border-white/15">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 space-y-4">
-            <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Pagos Verificados</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase">Paga rápido con Yape, Plin o BCP</h2>
-            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-              Arma tu pedido con las marcas que prefieras y transfiere directo a nuestra cuenta oficial. Envía tu captura por WhatsApp para coordinar el delivery inmediato en Huancavelica o envío nacional.
-            </p>
+  <!-- Catálogo Interactivo Multicriterio -->
+  <section class="catalog-section" id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Inventario Real • Av. Celestino Manchego Muñoz 455</span>
+          <h2 class="section-title">Catálogo Disponible <span id="catalogCounter" style="color:var(--text-muted); font-size:1.3rem;">(12)</span></h2>
+        </div>
+        <button onclick="resetAllFilters()" style="font-size:0.78rem; color:var(--accent-choclococha); font-weight:700; text-decoration:underline;">
+          Mostrar todos los modelos
+        </button>
+      </div>
 
-            <div class="glass rounded-2xl p-4 flex items-center justify-between gap-4 border-brand-accent/40 max-w-md">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Número Oficial Yape / Plin / WhatsApp</span>
-                <span class="font-display text-2xl font-bold text-white tracking-wider">916 284 783</span>
-                <span class="text-xs text-gray-400 block">Tienda Jhomar — Huancavelica</span>
-              </div>
-              <button onclick="copyPhone()" class="bg-brand-accent hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition shrink-0">
-                <i data-lucide="copy" class="w-4 h-4"></i>
-                <span id="copyBtnText">Copiar</span>
-              </button>
-            </div>
-          </div>
+      <!-- Barra de Filtros -->
+      <div class="filters-bar glass">
+        <input type="text" id="searchInput" class="filter-control" placeholder="🔍 Buscar modelo (ej. Puma, CAT, Reebok, Hi-Tec)..." oninput="renderCatalog()" />
 
-          <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4">
-            <div class="glass rounded-2xl p-5 border-t-4 border-[#742284]">
-              <div class="w-11 h-11 rounded-xl bg-[#742284] flex items-center justify-center font-display font-bold text-white text-lg mb-3">YAPE</div>
-              <h3 class="font-bold text-white text-base">Yape Directo</h3>
-              <p class="text-xs text-gray-400 mt-1">Al <strong>916284783</strong> sin comisiones y validación al instante.</p>
-            </div>
+        <select id="brandFilter" class="filter-control" onchange="renderCatalog()">
+          <option value="Todas">Marca: Todas</option>
+          <option value="Puma">Puma</option>
+          <option value="Caterpillar">Caterpillar (CAT)</option>
+          <option value="Reebok">Reebok</option>
+          <option value="Hi-Tec">Hi-Tec</option>
+          <option value="Adidas">Adidas</option>
+          <option value="Nike">Nike</option>
+        </select>
 
-            <div class="glass rounded-2xl p-5 border-t-4 border-[#00D1B2]">
-              <div class="w-11 h-11 rounded-xl bg-[#00D1B2] flex items-center justify-center font-display font-bold text-black text-lg mb-3">PLIN</div>
-              <h3 class="font-bold text-white text-base">Plin Interbancario</h3>
-              <p class="text-xs text-gray-400 mt-1">Desde BBVA, Interbank, Scotiabank o BanBif al <strong>916284783</strong>.</p>
-            </div>
+        <select id="styleFilter" class="filter-control" onchange="renderCatalog()">
+          <option value="Todas">Estilo: Todos</option>
+          <option value="Streetwear">Streetwear / Urbano</option>
+          <option value="Running">Running / Deportivo</option>
+          <option value="Trekking">Trekking / Waterproof</option>
+        </select>
 
-            <div class="glass rounded-2xl p-5 border-t-4 border-[#002A8D]">
-              <div class="w-11 h-11 rounded-xl bg-[#002A8D] flex items-center justify-center font-display font-bold text-white text-lg mb-3">BCP</div>
-              <h3 class="font-bold text-white text-base">Cuenta BCP</h3>
-              <p class="text-xs text-gray-400 mt-1">Transferencia o depósito en agente solicitando cuenta por WhatsApp.</p>
-            </div>
-          </div>
+        <select id="qualityFilter" class="filter-control" onchange="renderCatalog()">
+          <option value="Todas">Calidad: Todas</option>
+          <option value="Original Importada">Original Importada</option>
+          <option value="Réplica AAA Premium">Réplica AAA Premium</option>
+        </select>
+
+        <select id="sortFilter" class="filter-control" onchange="renderCatalog()">
+          <option value="featured">Orden: Destacados Tienda</option>
+          <option value="price-asc">Precio: Menor a Mayor</option>
+          <option value="price-desc">Precio: Mayor a Menor</option>
+        </select>
+      </div>
+
+      <!-- Grilla de Zapatillas -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Sección de Tienda Física (Av. Celestino Manchego Muñoz 455) y Garantía -->
+  <section class="trust-section" id="ubicacion">
+    <div class="container">
+      <div class="store-banner glass">
+        <div>
+          <span class="section-eyebrow">Visítanos Presencialmente</span>
+          <h2 class="section-title" style="margin: 4px 0 10px;">Av. Celestino Manchego Muñoz 455</h2>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); max-width: 620px;">
+            Pruébate tus zapatillas directamente en nuestro local en <strong>Huancavelica</strong>. Contamos con probadores cómodos, verificación inmediata de tallas y atención personalizada de lunes a sábado de <strong>9:00 a.m. a 8:30 p.m.</strong>
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Celestino+Manchego+Mu%C3%B1oz+455,+Huancavelica" target="_blank" class="btn-primary" style="justify-content:center;">
+            📍 Abrir Ubicación en Google Maps
+          </a>
+          <a href="https://wa.me/51916284783?text=Hola%20JHOMAR,%20voy%20en%20camino%20a%20su%20tienda%20en%20Av.%20Celestino%20Manchego%20Mu%C3%B1oz%20455." target="_blank" class="btn-secondary" style="justify-content:center;">
+            📱 Coordinar Visita (916 284 783)
+          </a>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card glass">
+          <div class="trust-icon">🏪</div>
+          <h3>Recojo o Contraentrega en Huancavelica</h3>
+          <p>Recoge tu pedido en <strong>Av. Celestino Manchego Muñoz 455</strong> o solicita entrega contraentrega gratuita en el Cercado, Plaza de Armas y Ascensión.</p>
+        </div>
+
+        <div class="trust-card glass">
+          <div class="trust-icon">🏷️</div>
+          <h3>Precios Transparentes y Stock Real</h3>
+          <p>Las fotos publicadas corresponden a los modelos reales disponibles en tienda, diferenciando con claridad cada calidad y garantía.</p>
+        </div>
+
+        <div class="trust-card glass">
+          <div class="trust-icon">📦</div>
+          <h3>Envíos Seguros a Todo el Perú</h3>
+          <p>Despachamos el mismo día por agencia <strong>Shalom</strong> u <strong>Olva Courier</strong> con foto de comprobante y guía de rastreo.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 py-10 bg-black/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-brand-accent flex items-center justify-center font-display font-bold text-white">JH</div>
+  <div class="andean-border"></div>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <span class="font-display text-lg font-bold text-white tracking-wider">JHOMAR MULTIMARCA</span>
-          <p class="text-xs text-gray-400">Nike • Adidas • Caterpillar • Reebok • Puma | Huancavelica • 916 284 783</p>
+          <div class="brand-logo" style="margin-bottom:12px;">
+            <div class="brand-mark">JH</div>
+            <div>
+              <span class="brand-title">JHOMAR</span>
+              <span class="brand-sub">Tierra del Mercurio • 3,660 m s. n. m.</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary); max-width:360px;">
+            Tienda especialista en calzado deportivo, urbano y outdoor en Huancavelica. Puma, Caterpillar, Reebok, Hi-Tec, Adidas y Nike.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-family:var(--font-display); font-size:1rem; margin-bottom:10px; color:var(--accent-ichu);">DIRECCIÓN Y HORARIOS</h4>
+          <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7;">
+            📍 <strong>Av. Celestino Manchego Muñoz 455</strong>, Huancavelica<br>
+            🕒 Lunes a Sábado: 9:00 a.m. – 8:30 p.m.<br>
+            📱 WhatsApp Oficial: <strong>+51 916 284 783</strong>
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-family:var(--font-display); font-size:1rem; margin-bottom:10px; color:var(--accent-choclococha);">MEDIOS DE PAGO</h4>
+          <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7;">
+            💜 Yape (916 284 783)<br>
+            💚 Plin Interbancario<br>
+            💙 Transferencia BCP / POS Izipay en tienda
+          </p>
         </div>
       </div>
-      <p class="text-xs text-gray-500">© 2026 Tienda Jhomar. Todos los derechos reservados.</p>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.76rem; color:var(--text-muted);">
+        <span>© 2026 Tienda JHOMAR — tienda-jhomar.com | Av. Celestino Manchego Muñoz 455.</span>
+        <span>Huancavelica, Perú 🇵🇪</span>
+      </div>
     </div>
   </footer>
 
-  <!-- Botón Flotante WhatsApp -->
-  <a 
-    href="https://wa.me/51916284783?text=Hola%20Tienda%20Jhomar,%20quisiera%20consultar%20por%20zapatillas%20disponibles." 
-    target="_blank"
-    class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold p-4 rounded-full shadow-2xl shadow-green-500/30 flex items-center gap-2 transition transform hover:scale-105"
-  >
-    <i data-lucide="message-circle" class="w-6 h-6"></i>
-    <span class="hidden sm:inline text-sm pr-1">WhatsApp</span>
-  </a>
-
-  <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO (ESTILO NIKE) -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-modal rounded-3xl max-w-3xl w-full overflow-hidden relative shadow-2xl animate-fadeIn">
-      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 glass hover:bg-white/20 p-2 rounded-full text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div id="modalContent" class="grid md:grid-cols-2 gap-6 p-6 sm:p-8 items-center">
-        <!-- Se llena dinámicamente -->
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL GUÍA DE TALLAS -->
-  <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-modal rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
-      <button onclick="closeSizeGuide()" class="absolute top-4 right-4 glass hover:bg-white/20 p-2 rounded-full text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">Guía de Tallas Oficial</h3>
-      <p class="text-xs text-gray-400 mb-4">Referencia estándar para Nike, Adidas, Caterpillar, Reebok y Puma.</p>
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left text-gray-300 border-collapse">
-          <thead>
-            <tr class="border-b border-white/15 text-white">
-              <th class="py-2 px-3">Talla PER</th>
-              <th class="py-2 px-3">USA (Hombres)</th>
-              <th class="py-2 px-3">EUR</th>
-              <th class="py-2 px-3">Centímetros (cm)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10">
-            <tr><td class="py-2 px-3 font-bold text-white">38</td><td class="py-2 px-3">6.5 US</td><td class="py-2 px-3">39</td><td class="py-2 px-3">24.5 cm</td></tr>
-            <tr><td class="py-2 px-3 font-bold text-white">39</td><td class="py-2 px-3">7.5 US</td><td class="py-2 px-3">40.5</td><td class="py-2 px-3">25.5 cm</td></tr>
-            <tr><td class="py-2 px-3 font-bold text-white">40</td><td class="py-2 px-3">8.5 US</td><td class="py-2 px-3">42</td><td class="py-2 px-3">26.5 cm</td></tr>
-            <tr><td class="py-2 px-3 font-bold text-white">41</td><td class="py-2 px-3">9.5 US</td><td class="py-2 px-3">43</td><td class="py-2 px-3">27.5 cm</td></tr>
-            <tr><td class="py-2 px-3 font-bold text-white">42</td><td class="py-2 px-3">10 US</td><td class="py-2 px-3">44</td><td class="py-2 px-3">28.0 cm</td></tr>
-            <tr><td class="py-2 px-3 font-bold text-white">43</td><td class="py-2 px-3">11 US</td><td class="py-2 px-3">45</td><td class="py-2 px-3">29.0 cm</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- CARRITO DE COMPRAS LATERAL -->
-  <div id="cartOverlay" onclick="toggleCart()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md glass-modal z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-white/15">
-    <div class="p-6 border-b border-white/10 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-accent"></i>
-        <h3 class="font-display text-xl font-bold text-white uppercase">Tu Bolsa Jhomar</h3>
-      </div>
-      <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+  <!-- Overlay y Carrito Deslizante (Drawer) -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h3 style="font-family:var(--font-display); font-size:1.25rem;">🛒 TU PEDIDO EN JHOMAR</h3>
+      <button onclick="toggleCart(false)" style="font-size:1.3rem; color:var(--text-secondary); padding:4px 8px;">✕</button>
     </div>
 
-    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
 
-    <div class="p-6 border-t border-white/10 space-y-3.5 bg-black/50">
+    <div class="drawer-footer">
       <div>
-        <label class="text-xs text-gray-400 block mb-1">Entrega:</label>
-        <select id="deliveryMethod" class="w-full glass text-white text-xs p-2.5 rounded-xl bg-[#10121a] focus:outline-none">
-          <option value="Delivery en Huancavelica">🛵 Delivery en Huancavelica (Hoy mismo)</option>
-          <option value="Recojo en Tienda Jhomar (Huancavelica)">🏪 Recojo en Tienda Jhomar (Hvca)</option>
-          <option value="Envío Nacional (Shalom / Olva)">📦 Envío a provincias (Shalom / Olva)</option>
+        <label style="font-size:0.74rem; color:var(--text-secondary); font-weight:700; display:block; margin-bottom:5px;">Modalidad de Entrega:</label>
+        <select id="deliverySelect" class="filter-control" style="padding:9px 12px; font-size:0.8rem;">
+          <option value="Recojo en Tienda (Av. Celestino Manchego Muñoz 455 - S/ 0.00)">🏪 Recojo en Tienda (Av. Manchego Muñoz 455 - S/ 0.00)</option>
+          <option value="Contraentrega en Huancavelica Centro (Plaza de Armas / Cercado / Ascensión - S/ 0.00)">🛵 Contraentrega Huancavelica Centro (S/ 0.00)</option>
+          <option value="Envío Nacional por Agencia Shalom">📦 Envío Nacional — Agencia Shalom</option>
+          <option value="Envío Nacional por Olva Courier">📦 Envío Nacional — Olva Courier</option>
         </select>
       </div>
 
       <div>
-        <label class="text-xs text-gray-400 block mb-1">Medio de Pago (N° 916284783):</label>
-        <select id="paymentMethod" class="w-full glass text-white text-xs p-2.5 rounded-xl bg-[#10121a] focus:outline-none">
-          <option value="Yape (916284783)">💜 Yape — 916 284 783</option>
-          <option value="Plin (916284783)">💚 Plin — 916 284 783</option>
-          <option value="Transferencia BCP">💙 Transferencia BCP</option>
-          <option value="Pago en Tienda / Contra entrega">💵 Pago al recoger en tienda</option>
-        </select>
+        <label style="font-size:0.74rem; color:var(--text-secondary); font-weight:700; display:block; margin-bottom:6px;">Método de Pago Preferido:</label>
+        <div class="payment-pills" id="paymentPills">
+          <button type="button" class="pay-pill active" onclick="selectPayment(this, 'Yape')">💜 Yape</button>
+          <button type="button" class="pay-pill" onclick="selectPayment(this, 'Plin')">💚 Plin</button>
+          <button type="button" class="pay-pill" onclick="selectPayment(this, 'Transferencia BCP')">💙 BCP</button>
+          <button type="button" class="pay-pill" onclick="selectPayment(this, 'Tarjeta Izipay')">💳 Izipay</button>
+        </div>
       </div>
 
-      <div class="flex items-center justify-between pt-2 border-t border-white/10">
-        <span class="text-sm text-gray-300">Total estimado:</span>
-        <span id="cartTotal" class="font-display text-2xl font-bold text-brand-neon">S/ 0.00</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12);">
+        <span style="font-size:0.85rem; color:var(--text-secondary);">Total a pagar:</span>
+        <span id="cartSubtotal" style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--accent-ichu);">S/ 0.00</span>
       </div>
 
-      <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-lg">
-        <i data-lucide="send" class="w-4 h-4"></i>
-        Finalizar Pedido por WhatsApp
+      <button class="btn-whatsapp-checkout" onclick="sendOrderToWhatsApp()">
+        <span>Finalizar Pedido por WhatsApp</span>
       </button>
     </div>
   </aside>
 
-  <!-- Toast Notificación -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-modal border border-brand-accent/60 text-white text-xs font-semibold px-5 py-3 rounded-full shadow-2xl hidden items-center gap-2">
-    <i data-lucide="check-circle" class="w-4 h-4 text-brand-neon"></i>
-    <span id="toastMsg">Listo</span>
+  <!-- Modal Vista Rápida del Producto -->
+  <div class="modal-backdrop" id="productModal" onclick="if(event.target===this) closeProductModal()">
+    <div class="modal-box" id="productModalContent"></div>
   </div>
 
-  <!-- MOTOR JAVASCRIPT ESTILO E-COMMERCE -->
+  <!-- Modal Guía de Tallas -->
+  <div class="modal-backdrop" id="sizeGuideModal" onclick="if(event.target===this) closeSizeGuide()">
+    <div class="modal-box" style="max-width: 480px;">
+      <button class="modal-close" onclick="closeSizeGuide()">✕</button>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:6px;">GUÍA DE TALLAS (EUR / PE)</h3>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">Mide tu pie desde el talón hasta la punta del dedo más largo.</p>
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.15); color:var(--accent-choclococha);">
+            <th style="padding:8px;">Talla PE/EUR</th>
+            <th style="padding:8px;">Talla USA</th>
+            <th style="padding:8px;">Medida (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">36</td><td style="padding:7px;">5.5 US</td><td style="padding:7px;">23.0 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">37</td><td style="padding:7px;">6.0 US</td><td style="padding:7px;">23.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">38</td><td style="padding:7px;">6.5 US</td><td style="padding:7px;">24.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">39</td><td style="padding:7px;">7.5 US</td><td style="padding:7px;">25.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">40</td><td style="padding:7px;">8.5 US</td><td style="padding:7px;">26.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">41</td><td style="padding:7px;">9.5 US</td><td style="padding:7px;">27.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">42</td><td style="padding:7px;">10.0 US</td><td style="padding:7px;">28.0 cm</td></tr>
+          <tr><td style="padding:7px;">43</td><td style="padding:7px;">11.0 US</td><td style="padding:7px;">29.0 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Toast de Confirmación -->
+  <div class="toast" id="toast">Producto agregado al carrito</div>
+
+  <!-- ==========================================================================
+       BASE DE DATOS DE INVENTARIO REAL Y LÓGICA JAVASCRIPT ES6+
+       ========================================================================== -->
   <script>
-    // Base de datos de tus 5 marcas oficiales (puedes editar precios, modelos e imágenes aquí)
-    const products = [
+    const WHATSAPP_NUMBER = "51916284783";
+    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80";
+
+    // INVENTARIO REAL DE TIENDA JHOMAR (EN ORDEN EXACTO DE TUS FOTOS Y PRECIOS)
+    const PRODUCTS = [
       {
-        id: 11,
-        brand: "Adidas",
-        name: "Adidas Campus 00s Core Black",
-        category: "Clásicas",
-        price: 319,
-        oldPrice: 379,
-        sizes: ["38", "39", "40", "41", "42"],
-        badge: "Foto Real • Stock",
-        description: "Zapatillas Adidas Campus 00s en gamuza negra premium con tres franjas blancas dentadas y suela color caramelo.",
-        image: "./jhomar2.jpeg"
+        id: 1,
+        brand: "Puma",
+        name: "Puma Court Classic White / Green",
+        style: "Streetwear",
+        quality: "Original Importada",
+        terrainTag: "Estilo urbano limpio",
+        price: 230,
+        oldPrice: 270,
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Zapatilla urbana Puma en cuero sintético blanco impecable con Formstrip verde esmeralda y detalles dorados. Ideal para uso diario en ciudad.",
+        image: "./zap15.jpeg",
+        isRealPhoto: true
       },
       {
         id: 2,
-        brand: "Adidas",
-        name: "Adidas Ultraboost Light",
-        category: "Running",
-        price: 339,
-        oldPrice: 399,
-        sizes: ["38", "39", "40", "41", "42"],
-        badge: "Confort Pro",
-        description: "Retorno de energía superior con suela Continental de alto agarre ideal para el clima y calles de Huancavelica.",
-        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=85"
+        brand: "Puma",
+        name: "Puma Suede XL White / Black",
+        style: "Streetwear",
+        quality: "Original Importada",
+        terrainTag: "Tendencia skate / UNH",
+        price: 290,
+        oldPrice: 340,
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Edición XL con lengüeta acolchada, pasadores anchos estilo skate y franja lateral negra en contraste sobre blanco puro.",
+        image: "./zap14.jpeg",
+        isRealPhoto: true
       },
       {
         id: 3,
-        brand: "Caterpillar",
-        name: "CAT Intruder Oversized",
-        category: "Outdoor",
-        price: 369,
-        oldPrice: 430,
-        sizes: ["40", "41", "42", "43", "44"],
-        badge: "Alta Resistencia",
-        description: "Construcción robusta con suela dentada de tracción extrema y cuero nobuck duradero para ciudad y campo.",
-        image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=85"
+        brand: "Puma",
+        name: "Puma R78 Runner Retro White / Black",
+        style: "Running",
+        quality: "Original Importada",
+        terrainTag: "Ligera y transpirable",
+        price: 240,
+        oldPrice: 280,
+        sizes: ["38", "39", "40", "41", "42"],
+        description: "Inspirada en el running clásico de los 70 con paneles de gamuza suave, malla ligera y suela de goma color caramelo.",
+        image: "./zap13.jpeg",
+        isRealPhoto: true
       },
       {
         id: 4,
-        brand: "Reebok",
-        name: "Reebok Classic Leather Legacy",
-        category: "Clásicas",
-        price: 259,
-        oldPrice: 310,
-        sizes: ["38", "39", "40", "41", "42"],
-        badge: "Clásico",
-        description: "Diseño atemporal en cuero suave con mediasuela ligera de EVA para combinar con cualquier outfit urbano.",
-        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85"
+        brand: "Caterpillar",
+        name: "CAT Raegan Trail White / Fuchsia",
+        style: "Trekking",
+        quality: "Original Importada",
+        terrainTag: "Ideal terreno Huancavelica",
+        price: 350,
+        oldPrice: 410,
+        sizes: ["36", "37", "38", "39", "40"],
+        description: "Diseño outdoor de alto impacto con correas de ajuste dinámico, suela dentada antideslizante y amortiguación para rutas exigentes.",
+        image: "./zap12.jpeg",
+        isRealPhoto: true
       },
       {
         id: 5,
-        brand: "Puma",
-        name: "Puma RS-X Efekt Turbo",
-        category: "Urbanas",
-        price: 289,
-        oldPrice: 349,
+        brand: "Caterpillar",
+        name: "CAT Foundry Leather Brown",
+        style: "Trekking",
+        quality: "Original Importada",
+        terrainTag: "Cuero resistente altura",
+        price: 380,
+        oldPrice: 440,
         sizes: ["39", "40", "41", "42", "43"],
-        badge: "Nuevo 2026",
-        description: "Silueta futurista con tecnología Running System de Puma que brinda máxima estabilidad y estilo callejero.",
-        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85"
+        description: "Calzado urbano-outdoor en cuero nobuck marrón oscuro con suela de tracción profunda resistente al frío y terreno empedrado.",
+        image: "./zap11.jpeg",
+        isRealPhoto: true
       },
       {
         id: 6,
-        brand: "Nike",
-        name: "Nike Dunk Low Retro",
-        category: "Urbanas",
-        price: 359,
-        oldPrice: 420,
-        sizes: ["38", "39", "40", "41", "42"],
-        badge: "Edición Limitada",
-        description: "El ícono del básquet de los 80 regresa con revestimientos impecables y cuello acolchado de perfil bajo.",
-        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85"
+        brand: "Caterpillar",
+        name: "CAT Intruder Black / Caterpillar Yellow",
+        style: "Trekking",
+        quality: "Original Importada",
+        terrainTag: "Máxima tracción 3,660 m",
+        price: 450,
+        oldPrice: 520,
+        sizes: ["39", "40", "41", "42", "43"],
+        description: "El ícono todoterreno de Caterpillar en negro con acentos amarillos industriales y suela gruesa de agarre extremo.",
+        image: "./zap10.jpeg",
+        isRealPhoto: true
       },
       {
         id: 7,
-        brand: "Adidas",
-        name: "Adidas Forum Low Classic",
-        category: "Clásicas",
-        price: 299,
-        oldPrice: 350,
-        sizes: ["39", "40", "41", "42"],
-        badge: "Tendencia",
-        description: "Correa ajustable en el tobillo y detalles icónicos de las tres franjas con acabados premium.",
-        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85"
+        brand: "Reebok",
+        name: "Reebok Royal Glide Grey / Forest Green",
+        style: "Streetwear",
+        quality: "Original Importada",
+        terrainTag: "Clásico retro cómodo",
+        price: 200,
+        oldPrice: 240,
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Silueta heritage en gris piedra con franjas laterales verde bosque y plantilla acolchada de espuma viscoelástica.",
+        image: "./zap9.jpeg",
+        isRealPhoto: true
       },
       {
         id: 8,
-        brand: "Caterpillar",
-        name: "CAT Colorado Trail Boot",
-        category: "Outdoor",
-        price: 389,
-        oldPrice: 450,
-        sizes: ["40", "41", "42", "43", "44"],
-        badge: "Todo Terreno",
-        description: "Resistencia legendaria Caterpillar para terrenos exigentes, trabajo técnico y clima frío de sierra.",
-        image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=800&q=85"
+        brand: "Reebok",
+        name: "Reebok Royal Classic Jogger Navy",
+        style: "Running",
+        quality: "Original Importada",
+        terrainTag: "Uso diario y caminata",
+        price: 250,
+        oldPrice: 295,
+        sizes: ["38", "39", "40", "41", "42"],
+        description: "Combinación elegante en azul marino profundo con detalles blancos y línea roja en mediasuela EVA ligera.",
+        image: "./zap8.jpeg",
+        isRealPhoto: true
       },
       {
         id: 9,
         brand: "Reebok",
-        name: "Reebok Nano X4 Training",
-        category: "Running",
-        price: 319,
-        oldPrice: 375,
-        sizes: ["39", "40", "41", "42"],
-        badge: "Gym & Sport",
-        description: "Estabilidad total para entrenamiento funcional, gimnasio y carreras cortas con soporte lateral reforzado.",
-        image: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85"
+        name: "Reebok Royal Classic Jogger Black / White",
+        style: "Streetwear",
+        quality: "Original Importada",
+        terrainTag: "Precio estrella tienda",
+        price: 180,
+        oldPrice: 220,
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Versatilidad total en negro con franjas blancas contrastantes, suela de caucho duradero y calce ergonómico.",
+        image: "./zap7.jpeg",
+        isRealPhoto: true
       },
       {
         id: 10,
-        brand: "Puma",
-        name: "Puma Suede Classic XXI",
-        category: "Clásicas",
-        price: 249,
-        oldPrice: 295,
-        sizes: ["38", "39", "40", "41", "42"],
-        badge: "Oferta",
-        description: "Gamuza auténtica de tacto suave con plantilla cómoda SoftFoam+ para uso diario.",
-        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85"
+        brand: "Hi-Tec",
+        name: "Hi-Tec Altitude Trail Waterproof",
+        style: "Trekking",
+        quality: "Original Importada",
+        terrainTag: "Impermeable montaña / lluvia",
+        price: 380,
+        oldPrice: 450,
+        sizes: ["39", "40", "41", "42", "43"],
+        description: "Bota técnica de media caña con membrana Waterproof, refuerzo en puntera y suela M-D Traction ideal para lluvia y trekking andino.",
+        image: "./zap6.jpeg",
+        isRealPhoto: true
+      },
+      {
+        id: 11,
+        brand: "Adidas",
+        name: "Adidas Campus 00s Core Black",
+        style: "Streetwear",
+        quality: "Réplica AAA Premium",
+        terrainTag: "Stock real en tienda",
+        price: 220,
+        oldPrice: 260,
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Gamuza negra de alto gramaje con tres franjas dentadas y suela color caramelo disponible en Av. Celestino Manchego Muñoz 455.",
+        image: "./jhomar2.jpeg",
+        isRealPhoto: true,
+        isCoverPhoto: true
+      },
+      {
+        id: 12,
+        brand: "Nike",
+        name: "Nike Air Force 1 '07 Triple White",
+        style: "Streetwear",
+        quality: "Réplica AAA Premium",
+        terrainTag: "Clásico urbano",
+        price: 190,
+        oldPrice: 230,
+        sizes: ["36", "37", "38", "39", "40", "41", "42"],
+        description: "Acabado blanco liso con costuras reforzadas y amortiguación Air para uso urbano diario.",
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
       }
     ];
 
-    // Estado persistente (se guarda en el navegador del cliente)
+    // Estado de la aplicación
     let selectedSizes = {};
-    products.forEach(p => { selectedSizes[p.id] = p.sizes[0]; });
-    let cart = JSON.parse(localStorage.getItem('jhomar_cart')) || [];
-    let wishlist = JSON.parse(localStorage.getItem('jhomar_wish')) || [];
-    let showOnlyWishlist = false;
+    PRODUCTS.forEach(p => { selectedSizes[p.id] = p.sizes[Math.min(2, p.sizes.length - 1)]; });
 
-    function saveState() {
-      localStorage.setItem('jhomar_cart', JSON.stringify(cart));
-      localStorage.setItem('jhomar_wish', JSON.stringify(wishlist));
+    let cart = JSON.parse(localStorage.getItem("jhomar_hvca_cart_v2")) || [];
+    let selectedPayment = "Yape";
+
+    function persistCart() {
+      localStorage.setItem("jhomar_hvca_cart_v2", JSON.stringify(cart));
     }
 
-    function quickSelectBrand(brand) {
-      document.getElementById('brandFilter').value = brand;
-      showOnlyWishlist = false;
-      renderProducts();
-      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    function filterByBrandShortcut(brand) {
+      document.getElementById("brandFilter").value = brand;
+      renderCatalog();
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
     }
 
-    function toggleWishlistFilter() {
-      showOnlyWishlist = !showOnlyWishlist;
-      const btn = document.getElementById('wishlistBtn');
-      btn.classList.toggle('border-brand-accent', showOnlyWishlist);
-      renderProducts();
-      showToast(showOnlyWishlist ? "Mostrando tus modelos favoritos" : "Mostrando todo el catálogo");
+    function resetAllFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("brandFilter").value = "Todas";
+      document.getElementById("styleFilter").value = "Todas";
+      document.getElementById("qualityFilter").value = "Todas";
+      document.getElementById("sortFilter").value = "featured";
+      renderCatalog();
     }
 
-    function toggleWish(productId) {
-      if (wishlist.includes(productId)) {
-        wishlist = wishlist.filter(id => id !== productId);
-        showToast("Eliminado de favoritos");
-      } else {
-        wishlist.push(productId);
-        showToast("Guardado en tus favoritos ❤️");
-      }
-      saveState();
-      updateBadges();
-      renderProducts();
-    }
-
-    function selectSize(productId, size) {
+    function chooseSize(productId, size) {
       selectedSizes[productId] = size;
-      renderProducts();
+      renderCatalog();
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const brandVal = document.getElementById('brandFilter').value;
-      const catVal = document.getElementById('categoryFilter').value;
-      const sizeVal = document.getElementById('sizeFilter').value;
-      const sortVal = document.getElementById('sortFilter').value;
-      const query = (document.getElementById('searchInput')?.value || document.getElementById('searchInputMobile')?.value || "").toLowerCase();
+    // Renderizado Dinámico del Catálogo
+    function renderCatalog() {
+      const grid = document.getElementById("productsGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const brandVal = document.getElementById("brandFilter").value;
+      const styleVal = document.getElementById("styleFilter").value;
+      const qualityVal = document.getElementById("qualityFilter").value;
+      const sortVal = document.getElementById("sortFilter").value;
 
-      let filtered = products.filter(p => {
+      let filtered = PRODUCTS.filter(p => {
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.terrainTag.toLowerCase().includes(query);
         const matchBrand = brandVal === "Todas" || p.brand === brandVal;
-        const matchCat = catVal === "Todas" || p.category === catVal;
-        const matchSize = sizeVal === "Todas" || p.sizes.includes(sizeVal);
-        const matchQuery = p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        const matchWish = !showOnlyWishlist || wishlist.includes(p.id);
-        return matchBrand && matchCat && matchSize && matchQuery && matchWish;
+        const matchStyle = styleVal === "Todas" || p.style === styleVal;
+        const matchQuality = qualityVal === "Todas" || p.quality === qualityVal;
+        return matchQuery && matchBrand && matchStyle && matchQuality;
       });
 
       if (sortVal === "price-asc") filtered.sort((a, b) => a.price - b.price);
       if (sortVal === "price-desc") filtered.sort((a, b) => b.price - a.price);
 
-      document.getElementById('resultsCount').textContent = `(${filtered.length})`;
+      document.getElementById("catalogCounter").textContent = `(${filtered.length})`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full glass rounded-3xl p-12 text-center space-y-3">
-          <p class="text-base text-gray-300 font-semibold">No hay zapatillas que coincidan con esos filtros.</p>
-          <button onclick="quickSelectBrand('Todas')" class="bg-brand-accent text-white text-xs font-bold px-5 py-2.5 rounded-full">Restablecer filtros</button>
-        </div>`;
+        grid.innerHTML = `
+          <div class="glass" style="grid-column: 1 / -1; border-radius: 22px; padding: 40px; text-align: center;">
+            <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 14px;">No encontramos modelos con esa combinación de filtros.</p>
+            <button class="btn-primary" onclick="resetAllFilters()">Ver todo el inventario</button>
+          </div>
+        `;
         return;
       }
 
       grid.innerHTML = filtered.map(product => {
-        const isWished = wishlist.includes(product.id);
+        const isOriginal = product.quality === "Original Importada";
         return `
-        <div class="product-card rounded-3xl p-5 flex flex-col justify-between group">
-          <div>
-            <!-- Top bar: Marca + Badge + Favorito -->
-            <div class="flex justify-between items-center mb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white text-black">${product.brand}</span>
-                <span class="text-[11px] font-semibold text-orange-300">${product.badge}</span>
+          <article class="product-card glass">
+            <div>
+              <div class="card-badges">
+                <span class="badge-brand">${product.brand}</span>
+                <span class="badge-quality ${isOriginal ? "quality-original" : "quality-aaa"}">
+                  ${product.quality}
+                </span>
               </div>
-              <button onclick="toggleWish(${product.id})" class="p-2 rounded-full glass hover:bg-white/15 transition" title="Guardar en favoritos">
-                <i data-lucide="heart" class="w-4 h-4 ${isWished ? 'fill-red-500 text-red-500' : 'text-gray-300'}"></i>
-              </button>
-            </div>
 
-            <!-- Imagen clicable para abrir Vista Rápida -->
-            <div onclick="openProductModal(${product.id})" class="relative h-56 rounded-2xl overflow-hidden bg-white/5 mb-4 cursor-pointer">
-              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <span class="absolute bottom-2.5 right-2.5 glass-modal text-[11px] text-white px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
-                Vista rápida +
-              </span>
-            </div>
-
-            <!-- Título y Precio -->
-            <div onclick="openProductModal(${product.id})" class="cursor-pointer">
-              <p class="text-[11px] uppercase tracking-wider text-gray-400">${product.category}</p>
-              <h3 class="font-display text-xl font-bold text-white uppercase tracking-wide group-hover:text-brand-accent transition">${product.name}</h3>
-            </div>
-            
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-display text-2xl font-bold text-white">S/ ${product.price.toFixed(2)}</span>
-              <span class="text-xs text-gray-500 line-through">S/ ${product.oldPrice.toFixed(2)}</span>
-            </div>
-
-            <!-- Selector de tallas -->
-            <div class="mt-4">
-              <div class="flex justify-between items-center mb-1.5">
-                <span class="text-[11px] text-gray-400">Talla (PER):</span>
-                <button onclick="openSizeGuide()" class="text-[10px] text-gray-400 hover:text-white underline">Guía</button>
+              <div class="card-img-wrap ${product.isCoverPhoto ? "photo-cover" : ""}" onclick="openProductModal(${product.id})">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+                />
+                ${product.isRealPhoto ? `<span class="stock-real-tag">Stock Tienda</span>` : ""}
+                <span class="terrain-tag">⛰️ ${product.terrainTag}</span>
               </div>
-              <div class="flex flex-wrap gap-1.5">
-                ${product.sizes.map(size => `
-                  <button 
-                    onclick="selectSize(${product.id}, '${size}')" 
-                    class="w-9 h-8 rounded-lg text-xs font-bold transition ${selectedSizes[product.id] === size ? 'bg-brand-accent text-white shadow-md shadow-orange-600/40' : 'glass text-gray-300 hover:bg-white/15'}"
-                  >
-                    ${size}
-                  </button>
-                `).join('')}
+
+              <span class="product-style">${product.style}</span>
+              <h3 class="product-name" onclick="openProductModal(${product.id})">${product.name}</h3>
+              <p class="product-desc">${product.description}</p>
+
+              <div class="price-row">
+                <span class="price-current">S/ ${product.price.toFixed(2)}</span>
+                <span class="price-old">S/ ${product.oldPrice.toFixed(2)}</span>
+              </div>
+
+              <div class="sizes-header">
+                <span class="sizes-label">Talla (EUR / PE):</span>
+                <button type="button" class="size-guide-link" onclick="openSizeGuide()">Guía de tallas</button>
+              </div>
+              <div class="sizes-grid">
+                ${product.sizes.map(sz => `
+                  <button
+                    type="button"
+                    class="size-btn ${selectedSizes[product.id] === sz ? "selected" : ""}"
+                    onclick="chooseSize(${product.id}, '${sz}')"
+                  >${sz}</button>
+                `).join("")}
               </div>
             </div>
-          </div>
 
-          <!-- Botones de acción -->
-          <div class="grid grid-cols-5 gap-2 mt-5 pt-4 border-t border-white/10">
-            <button 
-              onclick="addToCart(${product.id})" 
-              class="col-span-4 bg-white hover:bg-brand-accent text-black hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5"
-            >
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-              Añadir a la bolsa
+            <button type="button" class="btn-add-cart" onclick="addToCart(${product.id})">
+              <span>+ Agregar al Pedido</span>
             </button>
-            <button 
-              onclick="directBuyWhatsApp(${product.id})" 
-              title="Pedir directo por WhatsApp"
-              class="col-span-1 glass hover:bg-[#25D366] hover:text-black text-green-400 rounded-xl flex items-center justify-center transition"
-            >
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      `}).join('');
-
-      lucide.createIcons();
+          </article>
+        `;
+      }).join("");
     }
 
-    // Modal Vista Rápida estilo Nike
+    // Vista Rápida Detallada
     function openProductModal(productId) {
-      const p = products.find(item => item.id === productId);
-      const modal = document.getElementById('productModal');
-      const content = document.getElementById('modalContent');
+      const p = PRODUCTS.find(item => item.id === productId);
+      const modal = document.getElementById("productModal");
+      const content = document.getElementById("productModalContent");
 
       content.innerHTML = `
-        <div class="rounded-2xl overflow-hidden bg-white/5 h-72 sm:h-80">
-          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
-        </div>
-        <div class="space-y-4">
-          <div class="flex items-center gap-2">
-            <span class="bg-white text-black text-xs font-extrabold px-2.5 py-0.5 rounded uppercase">${p.brand}</span>
-            <span class="text-xs text-brand-accent font-bold">${p.category}</span>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px; align-items:center;">
+          <div style="background:#F8FAFC; border-radius:18px; padding:18px; height:290px; display:flex; align-items:center; justify-content:center;">
+            <img src="${p.image}" alt="${p.name}" style="max-height:100%; object-fit:contain;" onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';" />
           </div>
-          <h3 class="font-display text-3xl font-bold text-white uppercase leading-tight">${p.name}</h3>
-          <div class="flex items-baseline gap-3">
-            <span class="font-display text-3xl font-bold text-brand-neon">S/ ${p.price.toFixed(2)}</span>
-            <span class="text-sm text-gray-500 line-through">S/ ${p.oldPrice.toFixed(2)}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${p.description}</p>
-          
           <div>
-            <span class="text-xs text-gray-400 block mb-2">Tallas disponibles (PER):</span>
-            <div class="flex flex-wrap gap-2">
-              ${p.sizes.map(size => `
-                <button onclick="selectSize(${p.id}, '${size}'); openProductModal(${p.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold ${selectedSizes[p.id] === size ? 'bg-brand-accent text-white' : 'glass text-gray-300'}">
-                  ${size}
-                </button>
-              `).join('')}
+            <span class="badge-brand" style="display:inline-block; margin-bottom:8px;">${p.brand} • ${p.style}</span>
+            <h3 style="font-family:var(--font-display); font-size:1.6rem; line-height:1.15; margin-bottom:8px;">${p.name}</h3>
+            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--accent-ichu); margin-bottom:10px;">
+              S/ ${p.price.toFixed(2)} <span style="font-size:0.9rem; color:var(--text-muted); text-decoration:line-through; font-weight:400;">S/ ${p.oldPrice.toFixed(2)}</span>
             </div>
-          </div>
-
-          <div class="pt-3 flex flex-col gap-2">
-            <button onclick="addToCart(${p.id}); closeProductModal()" class="w-full bg-white hover:bg-brand-accent text-black hover:text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition">
-              Añadir a la Bolsa — S/ ${p.price.toFixed(2)}
-            </button>
-            <button onclick="directBuyWhatsApp(${p.id})" class="w-full bg-[#25D366] text-black font-bold py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              Comprar al instante por WhatsApp
-            </button>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">${p.description}</p>
+            <p style="font-size:0.78rem; color:var(--accent-choclococha); margin-bottom:14px;">📍 Disponible para probarte en <strong>Av. Celestino Manchego Muñoz 455</strong></p>
+            <div class="sizes-grid" style="margin-bottom:18px;">
+              ${p.sizes.map(sz => `
+                <button type="button" class="size-btn ${selectedSizes[p.id] === sz ? "selected" : ""}" onclick="chooseSize(${p.id}, '${sz}'); openProductModal(${p.id})">${sz}</button>
+              `).join("")}
+            </div>
+            <button type="button" class="btn-add-cart" onclick="addToCart(${p.id}); closeProductModal()">+ Agregar al Pedido (Talla ${selectedSizes[p.id]})</button>
           </div>
         </div>
       `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
+      modal.classList.add("open");
     }
 
     function closeProductModal() {
-      const modal = document.getElementById('productModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById("productModal").classList.remove("open");
     }
 
     function openSizeGuide() {
-      const m = document.getElementById('sizeGuideModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      document.getElementById("sizeGuideModal").classList.add("open");
     }
 
     function closeSizeGuide() {
-      const m = document.getElementById('sizeGuideModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      document.getElementById("sizeGuideModal").classList.remove("open");
     }
 
+    // Lógica del Carrito
     function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
+      const product = PRODUCTS.find(p => p.id === productId);
       const size = selectedSizes[productId];
       const existing = cart.find(item => item.id === productId && item.size === size);
 
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, size, qty: 1 });
+        cart.push({
+          id: product.id,
+          brand: product.brand,
+          name: product.name,
+          quality: product.quality,
+          price: product.price,
+          image: product.image,
+          size: size,
+          qty: 1
+        });
       }
 
-      saveState();
-      updateCartUI();
-      showToast(`Añadido: ${product.brand} ${product.name} (Talla ${size})`);
+      persistCart();
+      renderCart();
+      showToast(`✓ ${product.name} (Talla ${size}) agregado`);
     }
 
-    function removeFromCart(index) {
+    function updateItemQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      persistCart();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
       cart.splice(index, 1);
-      saveState();
-      updateCartUI();
+      persistCart();
+      renderCart();
     }
 
-    function updateBadges() {
-      document.getElementById('wishCount').textContent = wishlist.length;
-    }
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const countEl = document.getElementById("cartCount");
+      const subtotalEl = document.getElementById("cartSubtotal");
 
-    function updateCartUI() {
-      const countEl = document.getElementById('cartCount');
-      const itemsEl = document.getElementById('cartItems');
-      const totalEl = document.getElementById('cartTotal');
-
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
       countEl.textContent = totalQty;
-      totalEl.textContent = `S/ ${totalPrice.toFixed(2)}`;
+      subtotalEl.textContent = `S/ ${totalAmount.toFixed(2)}`;
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="text-center py-12 space-y-2">
-          <p class="text-sm text-gray-400">Tu bolsa de compras está vacía.</p>
-          <p class="text-xs text-gray-500">Explora Nike, Adidas, Caterpillar, Reebok y Puma.</p>
-        </div>`;
-      } else {
-        itemsEl.innerHTML = cart.map((item, idx) => `
-          <div class="glass rounded-2xl p-3.5 flex items-center gap-3">
-            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover" />
-            <div class="flex-1 min-w-0">
-              <span class="text-[10px] font-extrabold uppercase text-brand-accent">${item.brand}</span>
-              <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-              <p class="text-xs text-gray-400">Talla: <strong class="text-white">${item.size}</strong> • Cant: ${item.qty}</p>
-              <p class="text-xs font-bold text-brand-neon mt-0.5">S/ ${(item.price * item.qty).toFixed(2)}</p>
-            </div>
-            <button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-red-400 p-1.5">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+        container.innerHTML = `
+          <div style="text-align:center; padding: 48px 16px; color: var(--text-muted);">
+            <p style="font-size:0.95rem; margin-bottom:6px; color:var(--text-secondary); font-weight:600;">Tu carrito está vacío</p>
+            <p style="font-size:0.8rem;">Elige tus zapatillas y recógelas en <strong>Av. Celestino Manchego Muñoz 455</strong> o pídelas por delivery.</p>
           </div>
-        `).join('');
-      }
-      lucide.createIcons();
-    }
-
-    function toggleCart() {
-      document.getElementById('cartDrawer').classList.toggle('translate-x-full');
-      document.getElementById('cartOverlay').classList.toggle('hidden');
-    }
-
-    function directBuyWhatsApp(productId) {
-      const p = products.find(item => item.id === productId);
-      const size = selectedSizes[productId];
-      const msg = `Hola *Tienda Jhomar* 👟, quiero pedir:\n\n• *Marca:* ${p.brand}\n• *Modelo:* ${p.name}\n• *Talla:* ${size}\n• *Precio:* S/ ${p.price.toFixed(2)}\n\n¿Tienen stock para pagar por Yape/Plin/BCP al 916284783?`;
-      window.open(`https://wa.me/51916284783?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    function checkoutWhatsApp() {
-      if (cart.length === 0) {
-        showToast("Tu bolsa está vacía");
+        `;
         return;
       }
-      const delivery = document.getElementById('deliveryMethod').value;
-      const payment = document.getElementById('paymentMethod').value;
-      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-      let listText = cart.map(item => `• ${item.qty}x *[${item.brand}] ${item.name}* (Talla ${item.size}) — S/ ${(item.price * item.qty).toFixed(2)}`).join('\n');
-      const msg = `Hola *Tienda Jhomar* 👟, confirmo mi pedido web:\n\n${listText}\n\n💰 *Total:* S/ ${total.toFixed(2)}\n🚚 *Entrega:* ${delivery}\n💳 *Pago:* ${payment}\n\nListo para transferir al 916284783.`;
-      
-      window.open(`https://wa.me/51916284783?text=${encodeURIComponent(msg)}`, '_blank');
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';" />
+          <div style="flex:1; min-width:0;">
+            <span style="font-size:0.66rem; font-weight:800; color:var(--accent-choclococha); text-transform:uppercase;">${item.brand} • ${item.quality}</span>
+            <h4 style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</h4>
+            <p style="font-size:0.75rem; color:var(--text-secondary);">Talla: <strong>${item.size}</strong> | Unit: S/ ${item.price.toFixed(2)}</p>
+            <div class="qty-controls">
+              <button type="button" onclick="updateItemQty(${idx}, -1)" style="font-weight:800; padding:0 4px;">−</button>
+              <span style="font-size:0.78rem; font-weight:700;">${item.qty}</span>
+              <button type="button" onclick="updateItemQty(${idx}, 1)" style="font-weight:800; padding:0 4px;">+</button>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:var(--font-display); font-weight:700; color:var(--accent-ichu); font-size:0.95rem;">
+              S/ ${(item.price * item.qty).toFixed(2)}
+            </div>
+            <button type="button" onclick="removeCartItem(${idx})" style="font-size:0.72rem; color:#FCA5A5; margin-top:8px;">Eliminar</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function copyPhone() {
-      navigator.clipboard.writeText("916284783");
-      document.getElementById("copyBtnText").textContent = "¡Copiado!";
-      showToast("Número 916284783 copiado para Yape/Plin");
-      setTimeout(() => { document.getElementById("copyBtnText").textContent = "Copiar"; }, 2000);
+    function toggleCart(forceState) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("drawerOverlay");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", shouldOpen);
+      overlay.classList.toggle("open", shouldOpen);
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = message;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
+    function selectPayment(btn, method) {
+      document.querySelectorAll(".pay-pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPayment = method;
     }
 
-    document.getElementById('searchInput')?.addEventListener('input', renderProducts);
-    document.getElementById('searchInputMobile')?.addEventListener('input', renderProducts);
+    // Checkout Omnicanal hacia WhatsApp
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("⚠️ Agrega al menos un par de zapatillas primero");
+        return;
+      }
 
-    // Inicializar tienda
-    updateBadges();
-    renderProducts();
-    updateCartUI();
-    lucide.createIcons();
+      const delivery = document.getElementById("deliverySelect").value;
+      const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      const itemsSummary = cart.map((item, i) =>
+        `${i + 1}. *${item.brand} ${item.name}*\n   • Calidad: ${item.quality}\n   • Talla: ${item.size} | Cant: ${item.qty} | Subtotal: S/ ${(item.price * item.qty).toFixed(2)}`
+      ).join("\n\n");
+
+      const message =
+        `¡Hola *Tienda JHOMAR* (Av. Celestino Manchego Muñoz 455, Huancavelica)! 👋 Quisiera separar este pedido desde *tienda-jhomar.com*:\n\n` +
+        `${itemsSummary}\n\n` +
+        `🚚 *Entrega:* ${delivery}\n` +
+        `💳 *Método de Pago:* ${selectedPayment}\n` +
+        `💰 *TOTAL A PAGAR:* *S/ ${total.toFixed(2)}*\n\n` +
+        `Quedo atento a su confirmación. ¡Muchas gracias!`;
+
+      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappURL, "_blank");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Inicialización
+    renderCatalog();
+    renderCart();
   </script>
 </body>
 </html>
