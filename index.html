@@ -3,8 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JHOMAR | Tienda Oficial de Zapatillas — Av. Celestino Manchego Muñoz 455, Huancavelica</title>
-  <meta name="description" content="Tienda JHOMAR en Av. Celestino Manchego Muñoz 455, Huancavelica (3,660 m s. n. m.). Zapatillas Puma, Caterpillar, Reebok, Hi-Tec, Nike y Adidas desde S/ 180.00. Envíos nacionales por Shalom y Yuri." />
+  <title>JHOMAR | Tienda Oficial de Zapatillas, Yaulineras y Polos — Av. Celestino Manchego Muñoz 455, Huancavelica</title>
+  <meta name="description" content="Tienda JHOMAR en Av. Celestino Manchego Muñoz 455, Huancavelica (3,660 m s. n. m.). Zapatillas para Hombre y Mujer, Yaulineras de fútbol y Polos Nike y Adidas. Envíos a todo el Perú por Shalom y Yuri." />
+
+  <!-- Favicon Vectorial JHOMAR -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF3355'/%3E%3Cstop offset='100%25' stop-color='%23FACC15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231E242B'/%3E%3Cpath d='M18 16h10v22c0 7-4 11-11 11h-3v-7h2c2 0 3-1 3-4V16zm17 0h9v12h8V16h9v32h-9V35h-8v13h-9V16z' fill='url(%23g)'/%3E%3Cpath d='M12 52h40l-4 4H16z' fill='%2306B6D4'/%3E%3C/svg%3E" />
+
+  <!-- Datos Estructurados Google SEO Local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ShoeStore",
+    "name": "Tienda JHOMAR",
+    "url": "https://tienda-jhomar.com",
+    "telephone": "+51916284783",
+    "priceRange": "S/ 75 - S/ 550",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Celestino Manchego Muñoz 455",
+      "addressLocality": "Huancavelica",
+      "addressRegion": "Huancavelica",
+      "addressCountry": "PE"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "20:30"
+    }
+  }
+  </script>
 
   <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,21 +41,22 @@
 
   <style>
     /* ==========================================================================
-       1. VARIABLES DE DISEÑO (SLATE TWILIGHT + IDENTIDAD TEXTIL HUANCAVELICA)
+       1. VARIABLES DE DISEÑO (SLATE TWILIGHT + CULTURA HUANCAVELICANA)
        ========================================================================== */
     :root {
       --bg-base: #1E242B;
       --bg-elevated: #252D36;
       --bg-surface: #2C3540;
-      --glass-bg: rgba(44, 53, 64, 0.56);
-      --glass-strong: rgba(26, 32, 39, 0.94);
+      --glass-bg: rgba(44, 53, 64, 0.58);
+      --glass-strong: rgba(24, 30, 37, 0.95);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-border-hover: rgba(6, 182, 212, 0.65);
 
-      /* Tintes Naturales Andinos en versión Cyber-Streetwear */
-      --accent-cochinilla: #FF3355;   /* Rojo cochinilla neón */
-      --accent-ichu: #FACC15;         /* Amarillo ichu eléctrico */
+      /* Tintes Naturales Andinos (Huancavelica) */
+      --accent-cochinilla: #FF3355;   /* Rojo cochinilla */
+      --accent-ichu: #FACC15;         /* Amarillo ichu dorado */
       --accent-choclococha: #06B6D4;  /* Turquesa laguna Choclococha */
+      --accent-emerald: #10B981;      /* Verde cancha / Yaulineras */
       --accent-whatsapp: #25D366;
 
       --text-primary: #F1F5F9;
@@ -66,21 +95,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
+    img { display: block; max-width: 100%; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
 
     .container {
       width: 100%;
@@ -89,17 +106,14 @@
       padding: 0 20px;
     }
 
-    /* Guarda Geométrica Textil Andina (Huancavelica) */
+    /* Guarda Geométrica Textil Huancavelicana (SVG en repetición) */
     .andean-border {
-      height: 6px;
+      height: 8px;
       width: 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6' viewBox='0 0 48 6'%3E%3Cpath d='M0 3h6V0h12v3h6v3h12V3h6V0h6' fill='none' stroke='%2306B6D4' stroke-width='1.5' opacity='0.82'/%3E%3Crect x='11' y='2' width='2' height='2' fill='%23FF3355'/%3E%3Crect x='35' y='2' width='2' height='2' fill='%23FACC15'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 4h8V1h16v3h8v3h16V4h8V1h8' fill='none' stroke='%2306B6D4' stroke-width='1.5' opacity='0.85'/%3E%3Cpolygon points='16,3 18,5 16,7 14,5' fill='%23FF3355'/%3E%3Cpolygon points='48,1 50,3 48,5 46,3' fill='%23FACC15'/%3E%3C/svg%3E");
       background-repeat: repeat-x;
     }
 
-    /* ==========================================================================
-       3. SUPERFICIES GLASSMORPHISM
-       ========================================================================== */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -109,12 +123,12 @@
     }
 
     /* ==========================================================================
-       4. CINTILLO DE UBICACIÓN Y HEADER FLOTANTE
+       3. CINTILLO DE UBICACIÓN Y HEADER FLOTANTE
        ========================================================================== */
     .top-bar {
-      background: rgba(20, 25, 32, 0.92);
+      background: rgba(20, 25, 32, 0.94);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       padding: 8px 0;
     }
@@ -146,7 +160,7 @@
     }
 
     .nav-container {
-      background: rgba(32, 39, 48, 0.84);
+      background: rgba(30, 37, 46, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border);
@@ -155,8 +169,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 16px 36px rgba(10, 14, 20, 0.45);
+      gap: 14px;
+      box-shadow: 0 16px 36px rgba(10, 14, 20, 0.48);
     }
 
     .brand-logo {
@@ -192,9 +206,9 @@
     }
 
     .brand-sub {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       color: var(--accent-choclococha);
       display: block;
       margin-top: 2px;
@@ -204,18 +218,18 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 1024px) {
       .nav-links { display: flex; }
     }
 
     .nav-links a, .nav-links button {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--text-secondary);
       text-decoration: none;
       transition: color 0.25s ease;
@@ -266,10 +280,10 @@
     }
 
     /* ==========================================================================
-       5. HERO DISRUPTIVO CON SEDE FÍSICA AV. CELESTINO MANCHEGO MUÑOZ 455
+       4. HERO CON IDENTIDAD CULTURAL HUANCAVELICANA Y GALERÍA DE TIENDA
        ========================================================================== */
     .hero {
-      padding: 34px 0 48px;
+      padding: 32px 0 44px;
     }
 
     .hero-card {
@@ -286,8 +300,19 @@
     @media (min-width: 960px) {
       .hero-card {
         grid-template-columns: 1.15fr 0.85fr;
-        padding: 46px;
+        padding: 44px;
       }
+    }
+
+    /* Silueta decorativa de cordillera andina en el fondo del Hero */
+    .hero-mountains-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      opacity: 0.14;
+      pointer-events: none;
     }
 
     .location-badge {
@@ -299,18 +324,18 @@
       color: #67E8F9;
       padding: 7px 15px;
       border-radius: var(--radius-pill);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5vw, 3.8rem);
+      font-size: clamp(2.2rem, 4.8vw, 3.65rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 1.03;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       margin-bottom: 16px;
@@ -324,8 +349,8 @@
 
     .hero-desc {
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 570px;
+      font-size: 0.96rem;
+      max-width: 580px;
       margin-bottom: 24px;
     }
 
@@ -340,10 +365,10 @@
       background: linear-gradient(135deg, var(--accent-cochinilla), #E11D48);
       color: #F8FAFC;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 14px 26px;
+      padding: 13px 24px;
       border-radius: var(--radius-pill);
       text-decoration: none;
       display: inline-flex;
@@ -363,10 +388,10 @@
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 14px 22px;
+      padding: 13px 20px;
       border-radius: var(--radius-pill);
       text-decoration: none;
       display: inline-flex;
@@ -390,50 +415,47 @@
 
     .metric-val {
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .metric-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    /* Vitrina Destacada */
+    /* Vitrina del Interior Real de Tienda JHOMAR */
     .hero-showcase {
-      background: linear-gradient(145deg, rgba(30, 36, 43, 0.78), rgba(44, 53, 64, 0.48));
+      background: linear-gradient(145deg, rgba(30, 36, 43, 0.85), rgba(44, 53, 64, 0.55));
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       position: relative;
+      z-index: 2;
     }
 
-    .showcase-img-frame {
-      background: #F8FAFC;
+    .store-photo-frame {
       border-radius: 16px;
-      height: 270px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      margin: 12px 0;
+      height: 310px;
       overflow: hidden;
+      margin: 12px 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .showcase-img-frame img {
+    .store-photo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      transition: transform 0.45s ease;
+      object-fit: cover;
+      transition: transform 0.5s ease;
     }
 
-    .hero-showcase:hover .showcase-img-frame img {
-      transform: scale(1.05);
+    .hero-showcase:hover .store-photo-frame img {
+      transform: scale(1.04);
     }
 
-    /* Barra de Marcas */
-    .brand-strip {
+    /* Accesos Rápidos por Categoría Especial */
+    .quick-categories {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -441,42 +463,41 @@
     }
 
     @media (min-width: 768px) {
-      .brand-strip { grid-template-columns: repeat(6, 1fr); }
+      .quick-categories { grid-template-columns: repeat(5, 1fr); }
     }
 
-    .brand-chip {
-      background: rgba(44, 53, 64, 0.52);
+    .cat-pill-card {
+      background: rgba(44, 53, 64, 0.56);
       border: 1px solid var(--glass-border);
       border-radius: 16px;
-      padding: 13px 10px;
+      padding: 14px 12px;
       text-align: center;
       transition: all 0.25s ease;
     }
 
-    .brand-chip:hover {
+    .cat-pill-card:hover {
       border-color: var(--accent-choclococha);
       background: rgba(6, 182, 212, 0.16);
       transform: translateY(-2px);
     }
 
-    .brand-chip strong {
+    .cat-pill-card strong {
       font-family: var(--font-display);
-      font-size: 1.05rem;
-      letter-spacing: 0.05em;
+      font-size: 1.02rem;
       display: block;
     }
 
-    .brand-chip span {
-      font-size: 0.66rem;
+    .cat-pill-card span {
+      font-size: 0.68rem;
       color: var(--text-muted);
       text-transform: uppercase;
     }
 
     /* ==========================================================================
-       6. FILTROS MULTICRITERIO Y CATÁLOGO REAL
+       5. CATÁLOGO MULTICRRITERIO (HOMBRE, MUJER, YAULINERAS)
        ========================================================================== */
     .catalog-section {
-      padding: 24px 0 64px;
+      padding: 28px 0 56px;
     }
 
     .section-header {
@@ -485,7 +506,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-eyebrow {
@@ -498,15 +519,52 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
       font-weight: 700;
       text-transform: uppercase;
     }
 
+    /* Pestañas de Género y Línea Especial */
+    .gender-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .gender-tab {
+      background: rgba(30, 36, 43, 0.78);
+      border: 1px solid var(--glass-border);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .gender-tab:hover {
+      border-color: var(--accent-choclococha);
+      color: var(--text-primary);
+    }
+
+    .gender-tab.active {
+      background: var(--accent-choclococha);
+      border-color: var(--accent-choclococha);
+      color: #0F172A;
+      font-weight: 800;
+    }
+
+    .gender-tab.yaulinera-tab.active {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #0F172A;
+    }
+
     .filters-bar {
       border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 28px;
+      padding: 16px;
+      margin-bottom: 26px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
@@ -514,12 +572,12 @@
 
     @media (min-width: 768px) {
       .filters-bar {
-        grid-template-columns: 1.4fr repeat(4, 1fr);
+        grid-template-columns: 1.5fr repeat(3, 1fr);
       }
     }
 
     .filter-control {
-      background: rgba(30, 36, 43, 0.76);
+      background: rgba(30, 36, 43, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       padding: 11px 14px;
@@ -527,7 +585,6 @@
       color: var(--text-primary);
       outline: none;
       width: 100%;
-      transition: border-color 0.2s ease;
     }
 
     .filter-control:focus {
@@ -554,7 +611,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .product-card:hover {
@@ -566,37 +623,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
     .badge-brand {
       background: #F1F5F9;
       color: #1E242B;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 8px;
     }
 
-    .badge-quality {
+    .badge-gender {
       font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
     }
 
-    .quality-original {
-      background: rgba(6, 182, 212, 0.2);
-      color: #67E8F9;
-      border: 1px solid rgba(6, 182, 212, 0.45);
+    .gender-hombre {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    .quality-aaa {
+    .gender-mujer {
+      background: rgba(244, 114, 182, 0.2);
+      color: #F9A8D4;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+
+    .gender-unisex {
       background: rgba(250, 204, 21, 0.18);
       color: #FDE047;
       border: 1px solid rgba(250, 204, 21, 0.42);
@@ -673,14 +734,10 @@
 
     .product-name {
       font-family: var(--font-display);
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin: 2px 0 6px;
       cursor: pointer;
-    }
-
-    .product-name:hover {
-      color: var(--accent-choclococha);
     }
 
     .product-desc {
@@ -702,7 +759,7 @@
 
     .price-current {
       font-family: var(--font-display);
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--accent-ichu);
     }
@@ -741,25 +798,21 @@
     }
 
     .size-btn {
-      width: 35px;
+      min-width: 35px;
       height: 32px;
+      padding: 0 6px;
       border-radius: 8px;
-      background: rgba(30, 36, 43, 0.78);
+      background: rgba(30, 36, 43, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       transition: all 0.2s ease;
-    }
-
-    .size-btn:hover {
-      border-color: var(--accent-choclococha);
     }
 
     .size-btn.selected {
       background: var(--accent-cochinilla);
       border-color: var(--accent-cochinilla);
       color: #F8FAFC;
-      box-shadow: 0 4px 12px rgba(255, 51, 85, 0.4);
     }
 
     .btn-add-cart {
@@ -776,81 +829,124 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .btn-add-cart:hover {
       background: var(--accent-choclococha);
       color: #0F172A;
-      transform: translateY(-1px);
     }
 
     /* ==========================================================================
-       7. SECCIÓN DE TIENDA FÍSICA (AV. CELESTINO MANCHEGO MUÑOZ 455) Y ENVÍOS
+       6. SECCIÓN ESPECIAL: LAS YAULINERAS (FÚTBOL HUANCAVELICA) & POLOS NIKE/ADIDAS
        ========================================================================== */
-    .trust-section {
-      padding: 36px 0 64px;
+    .special-section {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .store-banner {
+    .yaulinera-banner {
       border-radius: 24px;
       padding: 28px;
       margin-bottom: 24px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(30, 36, 43, 0.82));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      gap: 18px;
     }
 
-    @media (min-width: 820px) {
-      .store-banner {
-        grid-template-columns: 1.3fr 0.7fr;
-        padding: 34px 40px;
-      }
+    /* ==========================================================================
+       7. IDENTIDAD CULTURAL HUANCAVELICANA (DANZANTE DE TIJERAS & ALTURA)
+       ========================================================================== */
+    .culture-section {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .trust-grid {
+    .culture-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
 
     @media (min-width: 768px) {
-      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+      .culture-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .trust-card {
+    .culture-card {
       border-radius: var(--radius-lg);
       padding: 26px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .trust-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+    .culture-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
       margin-bottom: 14px;
-      background: rgba(6, 182, 212, 0.16);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-    }
-
-    .trust-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .trust-card p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
     }
 
     /* ==========================================================================
-       8. CARRITO DESLIZANTE (DRAWER) Y MODALES
+       8. CENTRO DE ATENCIÓN AL CLIENTE Y AYUDA (SOPORTE FORMAL)
+       ========================================================================== */
+    .help-section {
+      padding: 48px 0 64px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .help-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(30, 36, 43, 0.65);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    .faq-answer {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. CARRITO DESLIZANTE (DRAWER) Y MODALES
        ========================================================================== */
     .drawer-overlay {
       position: fixed;
@@ -863,10 +959,7 @@
       transition: opacity 0.3s ease;
     }
 
-    .drawer-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
 
     .cart-drawer {
       position: fixed;
@@ -877,7 +970,6 @@
       height: 100vh;
       background: var(--glass-strong);
       backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
       border-left: 1px solid var(--glass-border);
       z-index: 60;
       display: flex;
@@ -886,9 +978,7 @@
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .cart-drawer.open {
-      transform: translateX(0);
-    }
+    .cart-drawer.open { transform: translateX(0); }
 
     .drawer-header {
       padding: 20px 22px;
@@ -959,7 +1049,6 @@
       font-size: 0.7rem;
       font-weight: 800;
       background: rgba(44, 53, 64, 0.5);
-      transition: all 0.2s ease;
     }
 
     .pay-pill.active {
@@ -983,14 +1072,8 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
-      transition: transform 0.2s ease;
     }
 
-    .btn-whatsapp-checkout:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1003,9 +1086,7 @@
       padding: 18px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--glass-strong);
@@ -1032,7 +1113,6 @@
       font-weight: 800;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1050,16 +1130,12 @@
       transition: all 0.3s ease;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Footer */
     footer {
-      background: rgba(20, 25, 32, 0.94);
+      background: rgba(20, 25, 32, 0.96);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 40px 0 28px;
+      padding: 42px 0 28px;
     }
 
     .footer-grid {
@@ -1076,18 +1152,18 @@
 </head>
 <body>
 
-  <!-- Guarda Cultural Huancavelicana -->
+  <!-- Guarda Textil Huancavelicana -->
   <div class="andean-border"></div>
 
-  <!-- Cinta Superior con Dirección Oficial -->
+  <!-- Cinta Superior -->
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span class="altitude-pill">📍 AV. CELESTINO MANCHEGO MUÑOZ 455 — HUANCAVELICA (3,660 M S. N. M.)</span>
-      <span>Recojo en Tienda • Delivery Huancavelica Centro S/ 0.00 • Envíos Nacionales Shalom / Yuri</span>
+      <span>Zapatillas Hombre & Mujer • Yaulineras de Fútbol • Polos Nike & Adidas • Envíos Shalom / Yuri</span>
     </div>
   </div>
 
-  <!-- Navegación Glassmórfica Flotante -->
+  <!-- Navegación Glassmórfica -->
   <header class="navbar">
     <div class="nav-container">
       <a href="#" class="brand-logo">
@@ -1099,17 +1175,16 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#catalogo">Catálogo</a>
-        <button onclick="filterByBrandShortcut('Puma')">Puma</button>
-        <button onclick="filterByBrandShortcut('Caterpillar')">CAT</button>
-        <button onclick="filterByBrandShortcut('Reebok')">Reebok</button>
-        <button onclick="filterByBrandShortcut('Hi-Tec')">Hi-Tec</button>
-        <button onclick="filterByBrandShortcut('Adidas')">Adidas</button>
-        <a href="#ubicacion">Ubicación</a>
+        <button onclick="setGenderFilter('Hombre')">Hombre</button>
+        <button onclick="setGenderFilter('Mujer')">Mujer</button>
+        <a href="#yaulineras" style="color:var(--accent-emerald);">⚽ Yaulineras</a>
+        <a href="#polos">👕 Polos Nike & Adidas</a>
+        <a href="#cultura">⛰️ Identidad HVCA</a>
+        <a href="#ayuda">🎧 Ayuda</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="cart-trigger" onclick="toggleCart(true)" aria-label="Abrir carrito de compras">
+        <button class="cart-trigger" onclick="toggleCart(true)" aria-label="Abrir carrito">
           <span>🛒 Mi Pedido</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
@@ -1117,33 +1192,39 @@
     </div>
   </header>
 
-  <!-- Hero Disruptivo -->
+  <!-- Hero con Foto Interna Real de la Tienda -->
   <section class="hero">
     <div class="container">
       <div class="hero-card glass">
-        <div>
+        <!-- Cordillera Andina SVG de fondo -->
+        <svg class="hero-mountains-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0 120 L180 35 L320 85 L520 15 L710 75 L920 25 L1100 70 L1200 40 L1200 120 Z" fill="#06B6D4"/>
+        </svg>
+
+        <div style="z-index:2;">
           <div class="location-badge">📍 Tienda Física: Av. Celestino Manchego Muñoz 455, Huancavelica</div>
           <h1 class="hero-title">
-            DOMINA LA ALTURA <br>
-            <span>CON ESTILO REAL.</span>
+            CALZADO Y MODA <br>
+            <span>A 3,660 M DE ALTURA.</span>
           </h1>
           <p class="hero-desc">
-            Visítanos en nuestra tienda principal de <strong>Av. Celestino Manchego Muñoz 455</strong> o pide online con entrega inmediata. Modelos reales de <strong>Puma, Caterpillar, Reebok, Hi-Tec, Adidas y Nike</strong> seleccionados para la ciudad y las rutas de Huancavelica.
+            Bienvenido a <strong>Tienda JHOMAR</strong>. Contamos con líneas diferenciadas para <strong>Hombre y Mujer</strong>, nuestra sección especializada en zapatillas de fútbol <strong>"Yaulineras"</strong> y una colección exclusiva de <strong>Polos Nike y Adidas</strong> en nuestra sede de <strong>Av. Celestino Manchego Muñoz 455</strong>.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#catalogo" class="btn-primary">Ver Catálogo Real ↓</a>
-            <a href="https://wa.me/51916284783?text=Hola%20Tienda%20JHOMAR%20(Av.%20Celestino%20Manchego%20Mu%C3%B1oz%20455),%20quisiera%20consultar%20tallas%20disponibles." target="_blank" class="btn-secondary">💬 WhatsApp Directo</a>
+            <a href="#catalogo" class="btn-primary">Explorar Catálogo ↓</a>
+            <a href="#yaulineras" class="btn-secondary" style="border-color: rgba(16,185,129,0.5);">⚽ Ver Yaulineras</a>
+            <a href="#ayuda" class="btn-secondary">🎧 Atención al Cliente</a>
           </div>
 
           <div class="hero-metrics">
             <div>
-              <div class="metric-val">LOCAL PROPIO</div>
-              <div class="metric-label">Av. C. Manchego Muñoz 455</div>
+              <div class="metric-val">HOMBRE & MUJER</div>
+              <div class="metric-label">Tallas 36 al 43 verificadas</div>
             </div>
             <div>
-              <div class="metric-val">S/ 0.00</div>
-              <div class="metric-label">Recojo o Delivery HVCA Centro</div>
+              <div class="metric-val">YAULINERAS</div>
+              <div class="metric-label">Fútbol, fulbito y grass sintético</div>
             </div>
             <div>
               <div class="metric-val">SHALOM / YURI</div>
@@ -1152,83 +1233,90 @@
           </div>
         </div>
 
+        <!-- Vitrina de la Tienda Interna Real (tienda-jhomar1.jpg) -->
         <div class="hero-showcase">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="badge-quality quality-original">Stock Real en Tienda</span>
-            <span style="font-size:0.75rem; color:var(--accent-ichu); font-weight:700;">Av. Manchego Muñoz 455</span>
+            <span style="background:var(--accent-cochinilla); color:#fff; font-size:0.68rem; font-weight:800; padding:4px 10px; border-radius:999px; text-transform:uppercase;">Nuestra Tienda por Dentro</span>
+            <span style="font-size:0.74rem; color:var(--accent-ichu); font-weight:700;">Av. Manchego Muñoz 455</span>
           </div>
-          <div class="showcase-img-frame">
+          <div class="store-photo-frame">
             <img
-              src="./zap14.jpeg"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85';"
-              alt="Puma Suede XL White-Black disponible en JHOMAR Huancavelica"
+              src="./tienda-jhomar1.jpg"
+              onerror="this.onerror=null; this.src='./zap14.jpeg';"
+              alt="Interior real de Tienda JHOMAR en Av. Celestino Manchego Muñoz 455, Huancavelica"
             />
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <span style="font-size:0.72rem; color:var(--accent-choclococha); font-weight:800; text-transform:uppercase;">Ingreso Destacado</span>
-              <h2 style="font-family:var(--font-display); font-size:1.25rem;">PUMA SUEDE XL WHITE / BLACK</h2>
+              <span style="font-size:0.7rem; color:var(--accent-choclococha); font-weight:800; text-transform:uppercase;">Showroom Oficial Huancavelica</span>
+              <h2 style="font-family:var(--font-display); font-size:1.12rem;">EXHIBICIÓN COMPLETA Y PROBACIÓN EN LOCAL</h2>
             </div>
-            <span style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--accent-ichu);">S/ 290.00</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Celestino+Manchego+Mu%C3%B1oz+455,+Huancavelica" target="_blank" style="background:#F1F5F9; color:#1E242B; font-size:0.72rem; font-weight:800; padding:8px 12px; border-radius:10px; text-decoration:none; white-space:nowrap;">
+              📍 Mapa
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Accesos Directos a Marcas -->
-      <div class="brand-strip">
-        <button class="brand-chip" onclick="filterByBrandShortcut('Puma')">
-          <strong>PUMA</strong>
-          <span>Street & Suede XL</span>
+      <!-- Accesos Directos por Categoría -->
+      <div class="quick-categories">
+        <button class="cat-pill-card" onclick="setGenderFilter('Hombre')">
+          <strong>👟 HOMBRE</strong>
+          <span>Urbano, Running & CAT</span>
         </button>
-        <button class="brand-chip" onclick="filterByBrandShortcut('Caterpillar')">
-          <strong>CATERPILLAR</strong>
-          <span>Outdoor & Cuero</span>
+        <button class="cat-pill-card" onclick="setGenderFilter('Mujer')">
+          <strong>👟 MUJER</strong>
+          <span>Moda, Trail & Clásicas</span>
         </button>
-        <button class="brand-chip" onclick="filterByBrandShortcut('Reebok')">
-          <strong>REEBOK</strong>
-          <span>Classic & Jogger</span>
+        <button class="cat-pill-card" onclick="document.getElementById('yaulineras').scrollIntoView({behavior:'smooth'})" style="border-color:rgba(16,185,129,0.45);">
+          <strong style="color:var(--accent-emerald);">⚽ YAULINERAS</strong>
+          <span>Fútbol & Grass Sintético</span>
         </button>
-        <button class="brand-chip" onclick="filterByBrandShortcut('Hi-Tec')">
-          <strong>HI-TEC</strong>
-          <span>Waterproof Trail</span>
+        <button class="cat-pill-card" onclick="document.getElementById('polos').scrollIntoView({behavior:'smooth'})">
+          <strong>👕 POLOS</strong>
+          <span>Nike & Adidas Original</span>
         </button>
-        <button class="brand-chip" onclick="filterByBrandShortcut('Adidas')">
-          <strong>ADIDAS</strong>
-          <span>Campus & Originals</span>
-        </button>
-        <button class="brand-chip" onclick="filterByBrandShortcut('Nike')">
-          <strong>NIKE</strong>
-          <span>Air & Running</span>
+        <button class="cat-pill-card" onclick="document.getElementById('ayuda').scrollIntoView({behavior:'smooth'})">
+          <strong>🎧 AYUDA</strong>
+          <span>Soporte & Cambios</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Catálogo Interactivo Multicriterio -->
+  <!-- Catálogo Principal de Zapatillas (Diferenciado por Hombre / Mujer / Unisex) -->
   <section class="catalog-section" id="catalogo">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Inventario Real • Av. Celestino Manchego Muñoz 455</span>
-          <h2 class="section-title">Catálogo Disponible <span id="catalogCounter" style="color:var(--text-muted); font-size:1.3rem;">(12)</span></h2>
+          <h2 class="section-title">Catálogo de Zapatillas <span id="catalogCounter" style="color:var(--text-muted); font-size:1.3rem;">(22)</span></h2>
         </div>
         <button onclick="resetAllFilters()" style="font-size:0.78rem; color:var(--accent-choclococha); font-weight:700; text-decoration:underline;">
-          Mostrar todos los modelos
+          Limpiar filtros
         </button>
+      </div>
+
+      <!-- Pestañas de Género -->
+      <div class="gender-tabs" id="genderTabs">
+        <button class="gender-tab active" data-gender="Todas" onclick="setGenderFilter('Todas')">Todas las Zapatillas</button>
+        <button class="gender-tab" data-gender="Hombre" onclick="setGenderFilter('Hombre')">👨 Para Hombre</button>
+        <button class="gender-tab" data-gender="Mujer" onclick="setGenderFilter('Mujer')">👩 Para Mujer</button>
+        <button class="gender-tab" data-gender="Unisex" onclick="setGenderFilter('Unisex')">⚡ Unisex (Hombre y Mujer)</button>
       </div>
 
       <!-- Barra de Filtros -->
       <div class="filters-bar glass">
-        <input type="text" id="searchInput" class="filter-control" placeholder="🔍 Buscar modelo (ej. Puma, CAT, Reebok, Hi-Tec)..." oninput="renderCatalog()" />
+        <input type="text" id="searchInput" class="filter-control" placeholder="🔍 Buscar modelo (ej. Puma, CAT, Terrex, Jordan, Reebok)..." oninput="renderCatalog()" />
 
         <select id="brandFilter" class="filter-control" onchange="renderCatalog()">
           <option value="Todas">Marca: Todas</option>
+          <option value="Nike">Nike</option>
+          <option value="Adidas">Adidas</option>
           <option value="Puma">Puma</option>
           <option value="Caterpillar">Caterpillar (CAT)</option>
           <option value="Reebok">Reebok</option>
           <option value="Hi-Tec">Hi-Tec</option>
-          <option value="Adidas">Adidas</option>
-          <option value="Nike">Nike</option>
         </select>
 
         <select id="styleFilter" class="filter-control" onchange="renderCatalog()">
@@ -1236,12 +1324,6 @@
           <option value="Streetwear">Streetwear / Urbano</option>
           <option value="Running">Running / Deportivo</option>
           <option value="Trekking">Trekking / Waterproof</option>
-        </select>
-
-        <select id="qualityFilter" class="filter-control" onchange="renderCatalog()">
-          <option value="Todas">Calidad: Todas</option>
-          <option value="Original Importada">Original Importada</option>
-          <option value="Réplica AAA Premium">Réplica AAA Premium</option>
         </select>
 
         <select id="sortFilter" class="filter-control" onchange="renderCatalog()">
@@ -1256,50 +1338,188 @@
     </div>
   </section>
 
-  <!-- Sección de Tienda Física (Av. Celestino Manchego Muñoz 455) y Envíos -->
-  <section class="trust-section" id="ubicacion">
+  <!-- ==========================================================================
+       SECCIÓN ESPECIAL: LAS "YAULINERAS" (ZAPATILLAS DE FÚTBOL / FULBITO)
+       ========================================================================== -->
+  <section class="special-section" id="yaulineras">
     <div class="container">
-      <div class="store-banner glass">
+      <div class="yaulinera-banner">
         <div>
-          <span class="section-eyebrow">Visítanos Presencialmente</span>
-          <h2 class="section-title" style="margin: 4px 0 10px;">Av. Celestino Manchego Muñoz 455</h2>
-          <p style="font-size: 0.92rem; color: var(--text-secondary); max-width: 620px;">
-            Pruébate tus zapatillas directamente en nuestro local en <strong>Huancavelica</strong>. Contamos con probadores cómodos, verificación inmediata de tallas y atención personalizada de lunes a sábado de <strong>9:00 a.m. a 8:30 p.m.</strong>
+          <span class="section-eyebrow" style="color:var(--accent-emerald);">⚽ Sección Especializada de Fútbol Huancavelicano</span>
+          <h2 class="section-title" style="margin:4px 0 8px;">Las "Yaulineras" — Fútbol, Fulbito y Loza</h2>
+          <p style="font-size:0.9rem; color:var(--text-secondary); max-width:680px;">
+            Inspiradas en la pasión futbolera de <strong>Yauli y Huancavelica</strong>. Calzado deportivo de perfil bajo, suela de goma de alto agarre (TF / IC) y puntera reforzada para dominar canchas sintéticas, tierra compacta y lozas deportivas a 3,660 m s. n. m.
           </p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Celestino+Manchego+Mu%C3%B1oz+455,+Huancavelica" target="_blank" class="btn-primary" style="justify-content:center;">
-            📍 Abrir Ubicación en Google Maps
-          </a>
-          <a href="https://wa.me/51916284783?text=Hola%20JHOMAR,%20voy%20en%20camino%20a%20su%20tienda%20en%20Av.%20Celestino%20Manchego%20Mu%C3%B1oz%20455." target="_blank" class="btn-secondary" style="justify-content:center;">
-            📱 Coordinar Visita (916 284 783)
-          </a>
+        <a href="https://wa.me/51916284783?text=Hola%20Tienda%20JHOMAR,%20quisiera%20consultar%20modelos%20y%20tallas%20de%20zapatillas%20Yaulineras%20de%20f%C3%BAtbol." target="_blank" class="btn-primary" style="background:linear-gradient(135deg, #10B981, #059669); box-shadow:0 10px 24px rgba(16,185,129,0.3);">
+          ⚽ Consultar Yaulineras por WhatsApp
+        </a>
+      </div>
+
+      <div class="products-grid" id="yaulinerasGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECCIÓN ADICIONAL: POLOS DEPORTIVOS NIKE Y ADIDAS
+       ========================================================================== -->
+  <section class="special-section" id="polos">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Indumentaria Oficial • Stock en Tienda</span>
+          <h2 class="section-title">Polos Nike & Adidas (Hombre y Mujer)</h2>
+        </div>
+        <span style="font-size:0.82rem; color:var(--text-secondary);">Tallas disponibles: <strong>S, M, L, XL</strong> • Algodón Pima y Dri-FIT</span>
+      </div>
+
+      <div class="products-grid" id="polosGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       IDENTIDAD CULTURAL HUANCAVELICANA (DANZANTE DE TIJERAS & ALTURA)
+       ========================================================================== -->
+  <section class="culture-section" id="cultura">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Orgullo de la Tierra del Mercurio</span>
+          <h2 class="section-title">Inspirados en la Cultura Huancavelicana</h2>
         </div>
       </div>
 
-      <div class="trust-grid">
-        <div class="trust-card glass">
-          <div class="trust-icon">🏪</div>
-          <h3>Recojo o Delivery en Huancavelica</h3>
-          <p>Recoge tu pedido en <strong>Av. Celestino Manchego Muñoz 455</strong> o solicita entrega gratuita en el Cercado, Plaza de Armas y Ascensión.</p>
+      <div class="culture-grid">
+        <div class="culture-card glass">
+          <div class="culture-art">
+            <!-- Icono Vectorial Estilizado: Tijeras del Danzaq (Patrimonio Cultural) -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; margin-bottom:8px;">Agilidad del Danzante de Tijeras</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">
+            Como el <em>Danzaq</em> huancavelicano que desafía la gravedad con precisión y resistencia, seleccionamos calzado con amortiguación superior y estabilidad para cada paso.
+          </p>
         </div>
 
-        <div class="trust-card glass">
-          <div class="trust-icon">🏷️</div>
-          <h3>Precios Transparentes y Stock Real</h3>
-          <p>Las fotos publicadas corresponden a los modelos reales disponibles en tienda, diferenciando con claridad cada calidad y garantía.</p>
+        <div class="culture-card glass">
+          <div class="culture-art" style="background:rgba(6,182,212,0.16); border-color:rgba(6,182,212,0.4);">
+            <!-- Icono Vectorial: Cordillera y Laguna Choclococha -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2">
+              <path d="M3 18l6-10 4 6 3-4 5 8H3z"/><path d="M2 21h20"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; margin-bottom:8px;">Resistencia Andina a 3,660 m s. n. m.</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">
+            Desde las calles del Cercado y Ascensión hasta las rutas hacia Choclococha o Yauli, nuestras líneas Caterpillar, Terrex e Hi-Tec soportan lluvia, frío y empedrado.
+          </p>
         </div>
 
-        <div class="trust-card glass">
-          <div class="trust-icon">📦</div>
-          <h3>Envíos Seguros por Shalom y Yuri</h3>
-          <p>Despachamos el mismo día a nivel nacional mediante <strong>Agencia Shalom</strong> o <strong>Agencia Yuri</strong> con foto de comprobante y guía de rastreo.</p>
+        <div class="culture-card glass">
+          <div class="culture-art" style="background:rgba(255,51,85,0.16); border-color:rgba(255,51,85,0.4);">
+            <!-- Icono Vectorial: Textilería Chopcca / Huancavelica -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF3355" stroke-width="2">
+              <polygon points="12 2 22 12 12 22 2 12 12 2"/><polygon points="12 7 17 12 12 17 7 12 12 7"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; margin-bottom:8px;">Identidad y Comercio Local Formal</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">
+            Somos una empresa huancavelicana establecida formalmente en <strong>Av. Celestino Manchego Muñoz 455</strong>, impulsando el deporte y la moda urbana con garantía real.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- ==========================================================================
+       CENTRO DE ATENCIÓN AL CLIENTE Y AYUDA (SOPORTE FORMAL)
+       ========================================================================== -->
+  <section class="help-section" id="ayuda">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Soporte y Garantía Oficial</span>
+          <h2 class="section-title">Centro de Atención al Cliente — Ayuda</h2>
+        </div>
+      </div>
+
+      <div class="help-grid">
+        <!-- Preguntas Frecuentes Interactivas -->
+        <div>
+          <div class="faq-item open">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>1. ¿Dónde está ubicada la tienda física y en qué horario atienden?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Estamos ubicados en <strong>Av. Celestino Manchego Muñoz 455, Huancavelica</strong>. Atendemos de <strong>lunes a sábado de 9:00 a.m. a 8:30 p.m.</strong> Puedes venir a probarte cualquier par de zapatillas, yaulineras o polos sin compromiso.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>2. ¿Cómo funcionan los cambios de talla si compro online?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Tienes hasta <strong>7 días calendario</strong> para solicitar un cambio de talla presentando tu comprobante de compra y el producto sin uso en su caja original, ya sea en nuestro local de Av. Celestino Manchego Muñoz 455 o coordinando por WhatsApp al <strong>916 284 783</strong>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>3. ¿Cuáles son los medios de pago y modalidades de envío?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Aceptamos <strong>Yape y Plin (916 284 783)</strong>, <strong>Transferencia BCP</strong> y pago con tarjetas de débito/crédito vía <strong>POS Izipay</strong> en tienda. En Huancavelica ciudad el recojo y delivery centro es gratuito (S/ 0.00); a nivel nacional enviamos por <strong>Agencia Shalom</strong> y <strong>Agencia Yuri</strong>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>4. ¿Venden Yaulineras y Polos por mayor para equipos o delegaciones?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Sí. Atendemos pedidos grupales para equipos de fulbito, clubes deportivos, promociones universitarias de la UNH e instituciones con precios especiales por cantidad.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Directa de Soporte Ejecutivo -->
+        <div class="glass" style="border-radius:24px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+          <div>
+            <span style="background:rgba(6,182,212,0.2); color:#67E8F9; font-size:0.72rem; font-weight:800; padding:5px 12px; border-radius:999px; text-transform:uppercase;">Canales Oficiales de Soporte</span>
+            <h3 style="font-family:var(--font-display); font-size:1.55rem; margin:12px 0 8px;">¿Necesitas ayuda con tu talla o pedido?</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">
+              Nuestro equipo en Huancavelica te responde al instante para enviarte fotos reales del modelo en tu talla exacta, confirmar stock o rastrear tu encomienda Shalom / Yuri.
+            </p>
+          </div>
+
+          <div style="background:rgba(30,36,43,0.75); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:16px;">
+            <p style="font-size:0.8rem; color:var(--text-muted);">Central Telefónica & WhatsApp:</p>
+            <p style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--accent-ichu);">+51 916 284 783</p>
+            <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">📍 Av. Celestino Manchego Muñoz 455, Huancavelica</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="https://wa.me/51916284783?text=Hola%20Atenci%C3%B3n%20al%20Cliente%20de%20Tienda%20JHOMAR,%20necesito%20ayuda%20con%20una%20consulta." target="_blank" class="btn-whatsapp-checkout" style="text-decoration:none;">
+              💬 Chatear con Soporte en WhatsApp
+            </a>
+            <button type="button" onclick="openSizeGuide()" class="btn-secondary" style="justify-content:center; width:100%;">
+              📏 Abrir Tabla de Equivalencia de Tallas
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Corporativo -->
   <div class="andean-border"></div>
   <footer>
     <div class="container">
@@ -1313,7 +1533,7 @@
             </div>
           </div>
           <p style="font-size:0.84rem; color:var(--text-secondary); max-width:360px;">
-            Tienda especialista en calzado deportivo, urbano y outdoor en Huancavelica. Puma, Caterpillar, Reebok, Hi-Tec, Adidas y Nike.
+            Tienda formal multimarca en Huancavelica. Zapatillas para Hombre y Mujer, Yaulineras de fútbol y Polos Nike & Adidas.
           </p>
         </div>
 
@@ -1322,16 +1542,16 @@
           <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7;">
             📍 <strong>Av. Celestino Manchego Muñoz 455</strong>, Huancavelica<br>
             🕒 Lunes a Sábado: 9:00 a.m. – 8:30 p.m.<br>
-            📱 WhatsApp Oficial: <strong>+51 916 284 783</strong>
+            📱 Atención al Cliente: <strong>+51 916 284 783</strong>
           </p>
         </div>
 
         <div>
-          <h4 style="font-family:var(--font-display); font-size:1rem; margin-bottom:10px; color:var(--accent-choclococha);">MEDIOS DE PAGO Y ENVÍOS</h4>
+          <h4 style="font-family:var(--font-display); font-size:1rem; margin-bottom:10px; color:var(--accent-choclococha);">PAGOS Y ENVÍOS NACIONALES</h4>
           <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.7;">
             💜 Yape / 💚 Plin (916 284 783)<br>
             💙 Transferencia BCP / POS Izipay en tienda<br>
-            🚚 Envíos Nacionales: <strong>Shalom / Yuri</strong>
+            🚚 Envíos Nacionales: <strong>Agencia Shalom / Agencia Yuri</strong>
           </p>
         </div>
       </div>
@@ -1343,7 +1563,7 @@
     </div>
   </footer>
 
-  <!-- Overlay y Carrito Deslizante (Drawer) -->
+  <!-- Carrito Deslizante (Drawer) -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart(false)"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
     <div class="drawer-header">
@@ -1385,169 +1605,166 @@
     </div>
   </aside>
 
-  <!-- Modal Vista Rápida del Producto -->
+  <!-- Modal Vista Rápida -->
   <div class="modal-backdrop" id="productModal" onclick="if(event.target===this) closeProductModal()">
     <div class="modal-box" id="productModalContent"></div>
   </div>
 
   <!-- Modal Guía de Tallas -->
   <div class="modal-backdrop" id="sizeGuideModal" onclick="if(event.target===this) closeSizeGuide()">
-    <div class="modal-box" style="max-width: 480px;">
+    <div class="modal-box" style="max-width: 500px;">
       <button class="modal-close" onclick="closeSizeGuide()">✕</button>
-      <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:6px;">GUÍA DE TALLAS (EUR / PE)</h3>
-      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">Mide tu pie desde el talón hasta la punta del dedo más largo.</p>
-      <table style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:left;">
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:6px;">GUÍA DE TALLAS (CALZADO Y POLOS)</h3>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">Equivalencia oficial para zapatillas Hombre/Mujer y polos deportivos.</p>
+      <table style="width:100%; border-collapse:collapse; font-size:0.8rem; text-align:left; margin-bottom:14px;">
         <thead>
           <tr style="border-bottom:1px solid rgba(255,255,255,0.15); color:var(--accent-choclococha);">
-            <th style="padding:8px;">Talla PE/EUR</th>
-            <th style="padding:8px;">Talla USA</th>
-            <th style="padding:8px;">Medida (cm)</th>
+            <th style="padding:7px;">Talla PE/EUR</th>
+            <th style="padding:7px;">Referencia</th>
+            <th style="padding:7px;">Medida Pie</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">36</td><td style="padding:7px;">5.5 US</td><td style="padding:7px;">23.0 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">37</td><td style="padding:7px;">6.0 US</td><td style="padding:7px;">23.5 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">38</td><td style="padding:7px;">6.5 US</td><td style="padding:7px;">24.5 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">39</td><td style="padding:7px;">7.5 US</td><td style="padding:7px;">25.5 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">40</td><td style="padding:7px;">8.5 US</td><td style="padding:7px;">26.5 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">41</td><td style="padding:7px;">9.5 US</td><td style="padding:7px;">27.5 cm</td></tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:7px;">42</td><td style="padding:7px;">10.0 US</td><td style="padding:7px;">28.0 cm</td></tr>
-          <tr><td style="padding:7px;">43</td><td style="padding:7px;">11.0 US</td><td style="padding:7px;">29.0 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:6px;">36 - 37</td><td style="padding:6px;">Mujer / Juvenil</td><td style="padding:6px;">23.0 - 23.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:6px;">38 - 39</td><td style="padding:6px;">Mujer / Hombre</td><td style="padding:6px;">24.5 - 25.5 cm</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td style="padding:6px;">40 - 41</td><td style="padding:6px;">Hombre Estándar</td><td style="padding:6px;">26.5 - 27.5 cm</td></tr>
+          <tr><td style="padding:6px;">42 - 43</td><td style="padding:6px;">Hombre Grande</td><td style="padding:6px;">28.0 - 29.0 cm</td></tr>
         </tbody>
       </table>
+      <p style="font-size:0.78rem; color:var(--accent-ichu);">👕 <strong>Polos Nike y Adidas:</strong> Tallas S (Pecho 96 cm), M (102 cm), L (108 cm), XL (114 cm).</p>
     </div>
   </div>
 
-  <!-- Toast de Confirmación -->
-  <div class="toast" id="toast">Producto agregado al carrito</div>
+  <!-- Toast -->
+  <div class="toast" id="toast">Agregado al pedido</div>
 
   <!-- ==========================================================================
-       BASE DE DATOS DE INVENTARIO REAL Y LÓGICA JAVASCRIPT ES6+
+       BASE DE DATOS INTEGRAL (ZAPATILLAS HOMBRE/MUJER + YAULINERAS + POLOS)
        ========================================================================== -->
   <script>
     const WHATSAPP_NUMBER = "51916284783";
     const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80";
 
-    // INVENTARIO REAL DE TIENDA JHOMAR (EN ORDEN EXACTO DE TUS FOTOS Y PRECIOS)
-    const PRODUCTS = [
+    // 1. CATÁLOGO PRINCIPAL DE ZAPATILLAS (22 MODELOS REALES DIFERENCIADOS POR GÉNERO)
+    const SNEAKERS = [
       {
         id: 1,
         brand: "Puma",
+        gender: "Unisex",
         name: "Puma Court Classic White / Green",
         style: "Streetwear",
-        quality: "Original Importada",
-        terrainTag: "Estilo urbano limpio",
+        terrainTag: "Urbano limpio • Hombre y Mujer",
         price: 230,
         oldPrice: 270,
         sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Zapatilla urbana Puma en cuero sintético blanco impecable con Formstrip verde esmeralda y detalles dorados. Ideal para uso diario en ciudad.",
+        description: "Zapatilla urbana Puma en cuero sintético blanco impecable con Formstrip verde esmeralda y detalles dorados.",
         image: "./zap15.jpeg",
         isRealPhoto: true
       },
       {
         id: 2,
         brand: "Puma",
+        gender: "Unisex",
         name: "Puma Suede XL White / Black",
         style: "Streetwear",
-        quality: "Original Importada",
-        terrainTag: "Tendencia skate / UNH",
+        terrainTag: "Tendencia skate • Hombre y Mujer",
         price: 290,
         oldPrice: 340,
         sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Edición XL con lengüeta acolchada, pasadores anchos estilo skate y franja lateral negra en contraste sobre blanco puro.",
+        description: "Edición XL con lengüeta acolchada, pasadores anchos estilo skate y franja lateral negra en contraste.",
         image: "./zap14.jpeg",
         isRealPhoto: true
       },
       {
         id: 3,
         brand: "Puma",
+        gender: "Hombre",
         name: "Puma R78 Runner Retro White / Black",
         style: "Running",
-        quality: "Original Importada",
         terrainTag: "Ligera y transpirable",
         price: 240,
         oldPrice: 280,
-        sizes: ["38", "39", "40", "41", "42"],
-        description: "Inspirada en el running clásico de los 70 con paneles de gamuza suave, malla ligera y suela de goma color caramelo.",
+        sizes: ["39", "40", "41", "42", "43"],
+        description: "Inspirada en el running clásico de los 70 con paneles de gamuza suave, malla ligera y suela color caramelo.",
         image: "./zap13.jpeg",
         isRealPhoto: true
       },
       {
         id: 4,
         brand: "Caterpillar",
+        gender: "Mujer",
         name: "CAT Raegan Trail White / Fuchsia",
         style: "Trekking",
-        quality: "Original Importada",
-        terrainTag: "Ideal terreno Huancavelica",
+        terrainTag: "Outdoor Mujer • Ruta Huancavelica",
         price: 350,
         oldPrice: 410,
         sizes: ["36", "37", "38", "39", "40"],
-        description: "Diseño outdoor de alto impacto con correas de ajuste dinámico, suela dentada antideslizante y amortiguación para rutas exigentes.",
+        description: "Diseño outdoor femenino de alto impacto con correas de ajuste dinámico y suela dentada antideslizante.",
         image: "./zap12.jpeg",
         isRealPhoto: true
       },
       {
         id: 5,
         brand: "Caterpillar",
+        gender: "Hombre",
         name: "CAT Foundry Leather Brown",
         style: "Trekking",
-        quality: "Original Importada",
         terrainTag: "Cuero resistente altura",
         price: 380,
         oldPrice: 440,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "Calzado urbano-outdoor en cuero nobuck marrón oscuro con suela de tracción profunda resistente al frío y terreno empedrado.",
+        description: "Calzado urbano-outdoor para hombre en cuero nobuck marrón oscuro resistente al frío y terreno empedrado.",
         image: "./zap11.jpeg",
         isRealPhoto: true
       },
       {
         id: 6,
         brand: "Caterpillar",
-        name: "CAT Intruder Black / Caterpillar Yellow",
+        gender: "Hombre",
+        name: "CAT Intruder Black / Yellow",
         style: "Trekking",
-        quality: "Original Importada",
         terrainTag: "Máxima tracción 3,660 m",
         price: 450,
         oldPrice: 520,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "El ícono todoterreno de Caterpillar en negro con acentos amarillos industriales y suela gruesa de agarre extremo.",
+        description: "El ícono todoterreno de Caterpillar en negro con acentos amarillos industriales y suela de agarre extremo.",
         image: "./zap10.jpeg",
         isRealPhoto: true
       },
       {
         id: 7,
         brand: "Reebok",
-        name: "Reebok Royal Glide Grey / Forest Green",
+        gender: "Mujer",
+        name: "Reebok Royal Glide Grey / Green",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Clásico retro cómodo",
         price: 200,
         oldPrice: 240,
-        sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Silueta heritage en gris piedra con franjas laterales verde bosque y plantilla acolchada de espuma viscoelástica.",
+        sizes: ["36", "37", "38", "39", "40"],
+        description: "Silueta heritage en gris piedra con franjas verde bosque y plantilla acolchada de espuma viscoelástica.",
         image: "./zap9.jpeg",
         isRealPhoto: true
       },
       {
         id: 8,
         brand: "Reebok",
+        gender: "Hombre",
         name: "Reebok Royal Classic Jogger Navy",
         style: "Running",
-        quality: "Original Importada",
         terrainTag: "Uso diario y caminata",
         price: 250,
         oldPrice: 295,
-        sizes: ["38", "39", "40", "41", "42"],
-        description: "Combinación elegante en azul marino profundo con detalles blancos y línea roja en mediasuela EVA ligera.",
+        sizes: ["39", "40", "41", "42"],
+        description: "Combinación elegante en azul marino profundo con detalles blancos y mediasuela EVA ligera.",
         image: "./zap8.jpeg",
         isRealPhoto: true
       },
       {
         id: 9,
         brand: "Reebok",
-        name: "Reebok Royal Classic Jogger Black / White",
+        gender: "Unisex",
+        name: "Reebok Royal Classic Jogger Black",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Precio estrella tienda",
         price: 180,
         oldPrice: 220,
@@ -1559,234 +1776,377 @@
       {
         id: 10,
         brand: "Hi-Tec",
+        gender: "Hombre",
         name: "Hi-Tec Altitude Trail Waterproof",
         style: "Trekking",
-        quality: "Original Importada",
         terrainTag: "Impermeable montaña / lluvia",
         price: 380,
         oldPrice: 450,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "Bota técnica de media caña con membrana Waterproof, refuerzo en puntera y suela M-D Traction ideal para lluvia y trekking andino.",
+        description: "Bota técnica de media caña con membrana Waterproof y suela M-D Traction ideal para lluvia y trekking andino.",
         image: "./zap6.jpeg",
         isRealPhoto: true
       },
       {
         id: 11,
         brand: "Adidas",
+        gender: "Unisex",
         name: "Adidas Campus 00s Core Black",
         style: "Streetwear",
-        quality: "Réplica AAA Premium",
         terrainTag: "Stock real en tienda",
         price: 220,
         oldPrice: 260,
         sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Gamuza negra de alto gramaje con tres franjas dentadas y suela color caramelo disponible en Av. Celestino Manchego Muñoz 455.",
+        description: "Gamuza negra de alto gramaje con tres franjas dentadas y suela color caramelo disponible en tienda.",
         image: "./jhomar2.jpeg",
         isRealPhoto: true,
         isCoverPhoto: true
       },
       {
-        id: 12,
-        brand: "Nike",
-        name: "Nike Air Force 1 '07 Triple White",
-        style: "Streetwear",
-        quality: "Réplica AAA Premium",
-        terrainTag: "Clásico urbano",
-        price: 190,
-        oldPrice: 230,
-        sizes: ["36", "37", "38", "39", "40", "41", "42"],
-        description: "Acabado blanco liso con costuras reforzadas y amortiguación Air para uso urbano diario.",
-        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85",
-        isRealPhoto: false
-      },
-      {
         id: 13,
         brand: "Adidas",
+        gender: "Hombre",
         name: "Adidas Terrex Trail",
         style: "Trekking",
-        quality: "Original Importada",
         terrainTag: "Ideal rutas y altura 3,660 m",
         price: 450,
         oldPrice: 520,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "Zapatilla técnica outdoor Adidas Terrex con suela de alto agarre para trochas, lluvia y terreno irregular de Huancavelica.",
+        description: "Zapatilla técnica outdoor Adidas Terrex con suela de alto agarre para trochas, lluvia y terreno irregular.",
         image: "./zap16.jpeg",
         isRealPhoto: true
       },
       {
         id: 14,
         brand: "Nike",
+        gender: "Hombre",
         name: "Nike Air Force 1 Triple Black",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Clásico urbano total",
         price: 490,
         oldPrice: 560,
-        sizes: ["38", "39", "40", "41", "42", "43"],
-        description: "Edición en cuero negro integral con amortiguación Nike Air encapsulada, acabado resistente y estilo icónico.",
+        sizes: ["39", "40", "41", "42", "43"],
+        description: "Edición en cuero negro integral con amortiguación Nike Air encapsulada y acabado de alta durabilidad.",
         image: "./zap17.jpeg",
         isRealPhoto: true
       },
       {
         id: 15,
         brand: "Nike",
+        gender: "Unisex",
         name: "Air Jordan 1 Low Panda",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Edición icónica bicolor",
         price: 480,
         oldPrice: 550,
-        sizes: ["38", "39", "40", "41", "42"],
-        description: "Silueta Air Jordan 1 Low en combinación blanco y negro de alto contraste con cuero premium y logotipo Wings en el talón.",
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        description: "Silueta Air Jordan 1 Low en combinación blanco y negro de alto contraste con cuero premium.",
         image: "./zap18.jpeg",
         isRealPhoto: true
       },
       {
         id: 16,
         brand: "Adidas",
+        gender: "Mujer",
         name: "Adidas SL 72 Core Black",
         style: "Streetwear",
-        quality: "Original Importada",
-        terrainTag: "Retro ligero y versátil",
+        terrainTag: "Retro ligero Mujer",
         price: 380,
         oldPrice: 440,
-        sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Clásico archivo de Adidas Originals en negro con detalles en contraste, mediasuela EVA ligera y suela dentada.",
+        sizes: ["36", "37", "38", "39", "40"],
+        description: "Clásico archivo de Adidas Originals en negro con detalles en contraste y mediasuela EVA ligera.",
         image: "./zap19.jpeg",
         isRealPhoto: true
       },
       {
         id: 17,
         brand: "Adidas",
+        gender: "Unisex",
         name: "Adidas Handball Spezial",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Tendencia terrace / UNH",
         price: 420,
         oldPrice: 490,
         sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Gamuza suave de tacto aterciopelado con las tres franjas dentadas y suela gum color caramelo de gran agarre.",
+        description: "Gamuza suave de tacto aterciopelado con las tres franjas dentadas y suela gum color caramelo.",
         image: "./zap20.jpeg",
         isRealPhoto: true
       },
       {
         id: 18,
         brand: "Nike",
+        gender: "Hombre",
         name: "Nike Revolution / Downshifter",
         style: "Running",
-        quality: "Original Importada",
         terrainTag: "Comodidad y running diario",
         price: 250,
         oldPrice: 295,
-        sizes: ["38", "39", "40", "41", "42", "43"],
-        description: "Malla transpirable ligera en negro y blanco con entresuela de espuma suave para entrenamiento y caminata diaria.",
+        sizes: ["39", "40", "41", "42", "43"],
+        description: "Malla transpirable ligera en negro y blanco con entresuela de espuma suave para entrenamiento.",
         image: "./zap21.jpeg",
         isRealPhoto: true
       },
       {
         id: 19,
         brand: "Adidas",
+        gender: "Hombre",
         name: "Adidas Own The Game",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Soporte y amortiguación",
         price: 280,
         oldPrice: 330,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "Diseño inspirado en el básquet en blanco y negro con amortiguación Lightmotion y refuerzo en el tobillo.",
+        description: "Diseño inspirado en el básquet en blanco y negro con amortiguación Lightmotion y refuerzo en tobillo.",
         image: "./zap22.jpeg",
         isRealPhoto: true
       },
       {
         id: 20,
         brand: "Nike",
+        gender: "Hombre",
         name: "Nike Air Max Plus TN",
         style: "Streetwear",
-        quality: "Original Importada",
         terrainTag: "Tuned Air de alto estatus",
         price: 550,
         oldPrice: 630,
         sizes: ["39", "40", "41", "42", "43"],
-        description: "Estructura ondulada icónica con cámaras Tuned Air visibles que brindan máxima estabilidad, presencia y confort.",
+        description: "Estructura ondulada icónica con cámaras Tuned Air visibles que brindan máxima presencia y confort.",
         image: "./zap23.jpeg",
         isRealPhoto: true
       },
       {
         id: 21,
         brand: "Nike",
+        gender: "Mujer",
         name: "Nike P-6000 Crema / Cobre",
         style: "Running",
-        quality: "Original Importada",
-        terrainTag: "Estilo retro-runner Y2K",
+        terrainTag: "Estilo retro-runner Mujer",
         price: 480,
         oldPrice: 550,
-        sizes: ["37", "38", "39", "40", "41", "42"],
-        description: "Fusión de estética runner de los 2000 en tonos crema y cobre metálico con malla transpirable y plantilla acolchada.",
+        sizes: ["36", "37", "38", "39", "40"],
+        description: "Fusión de estética runner en tonos crema y cobre metálico con malla transpirable y plantilla acolchada.",
         image: "./zap24.jpeg",
         isRealPhoto: true
       },
       {
         id: 22,
         brand: "Nike",
+        gender: "Mujer",
         name: "Nike Initiator Plata / Negro",
         style: "Running",
-        quality: "Original Importada",
         terrainTag: "Amortiguación y ligereza",
         price: 370,
         oldPrice: 430,
-        sizes: ["38", "39", "40", "41", "42", "43"],
-        description: "Revestimientos metálicos en plata y negro con diseño ergonómico que acompaña el movimiento natural del pie.",
+        sizes: ["36", "37", "38", "39", "40"],
+        description: "Revestimientos metálicos en plata y negro con diseño ergonómico que acompaña el movimiento natural.",
         image: "./zap25.jpeg",
         isRealPhoto: true
       }
     ];
 
-    // Estado de la aplicación
-    let selectedSizes = {};
-    PRODUCTS.forEach(p => { selectedSizes[p.id] = p.sizes[Math.min(2, p.sizes.length - 1)]; });
+    // 2. SECCIÓN ESPECIAL DE FÚTBOL: LAS "YAULINERAS"
+    const YAULINERAS = [
+      {
+        id: 101,
+        brand: "Nike",
+        gender: "Hombre",
+        name: "Yaulinera Nike Tiempo Legend TF",
+        style: "Fútbol / Fulbito",
+        terrainTag: "Grass sintético y loza deportiva",
+        price: 260,
+        oldPrice: 310,
+        sizes: ["38", "39", "40", "41", "42", "43"],
+        description: "Zapatilla de fútbol perfil bajo con puntera cosida de control de balón y cocada de goma multidireccional para canchas de Huancavelica y Yauli.",
+        image: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      },
+      {
+        id: 102,
+        brand: "Adidas",
+        gender: "Hombre",
+        name: "Yaulinera Adidas Copa Mundial / Sala",
+        style: "Fútbol / Fulbito",
+        terrainTag: "Tracción total cancha rápida",
+        price: 250,
+        oldPrice: 295,
+        sizes: ["38", "39", "40", "41", "42"],
+        description: "Clásica zapatilla futbolera de empeine flexible, refuerzo frontal contra desgaste y suela de agarre firme.",
+        image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      },
+      {
+        id: 103,
+        brand: "Puma",
+        gender: "Hombre",
+        name: "Yaulinera Puma Future / King IT",
+        style: "Fútbol / Fulbito",
+        terrainTag: "Ligera para torneo y loza",
+        price: 230,
+        oldPrice: 275,
+        sizes: ["38", "39", "40", "41", "42"],
+        description: "Ajuste anatómico ligero diseñado para cambios de ritmo explosivos en fulbito nocturno y campeonatos locales.",
+        image: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      }
+    ];
 
-    let cart = JSON.parse(localStorage.getItem("jhomar_hvca_cart_v3")) || [];
+    // 3. SECCIÓN ADICIONAL: POLOS NIKE Y ADIDAS
+    const POLOS = [
+      {
+        id: 201,
+        brand: "Nike",
+        gender: "Unisex",
+        name: "Polo Nike Sportswear Futura Logo",
+        style: "Polos Deportivos",
+        terrainTag: "Algodón suave • Hombre y Mujer",
+        price: 89,
+        oldPrice: 110,
+        sizes: ["S", "M", "L", "XL"],
+        description: "Polo clásico Nike de corte regular en algodón de alta densidad con logotipo Swoosh estampado en el pecho.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      },
+      {
+        id: 202,
+        brand: "Adidas",
+        gender: "Unisex",
+        name: "Polo Adidas Originals Trefoil",
+        style: "Polos Deportivos",
+        terrainTag: "Estilo urbano • Hombre y Mujer",
+        price: 85,
+        oldPrice: 105,
+        sizes: ["S", "M", "L", "XL"],
+        description: "Polo Adidas Originals con el emblemático Trifolio frontal y cuello acanalado resistente al lavado.",
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      },
+      {
+        id: 203,
+        brand: "Nike",
+        gender: "Hombre",
+        name: "Polo Nike Dri-FIT Training Pro",
+        style: "Polos Deportivos",
+        terrainTag: "Tecnología secado rápido",
+        price: 95,
+        oldPrice: 120,
+        sizes: ["S", "M", "L", "XL"],
+        description: "Tejido transpirable Nike Dri-FIT ideal para gimnasio, running o usar debajo de casacas en clima frío.",
+        image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=85",
+        isRealPhoto: false
+      }
+    ];
+
+    const ALL_ITEMS = [...SNEAKERS, ...YAULINERAS, ...POLOS];
+
+    // Estado de selección de tallas y carrito
+    let selectedSizes = {};
+    ALL_ITEMS.forEach(item => {
+      selectedSizes[item.id] = item.sizes[Math.min(1, item.sizes.length - 1)];
+    });
+
+    let currentGender = "Todas";
+    let cart = JSON.parse(localStorage.getItem("jhomar_hvca_cart_v4")) || [];
     let selectedPayment = "Yape";
 
     function persistCart() {
-      localStorage.setItem("jhomar_hvca_cart_v3", JSON.stringify(cart));
+      localStorage.setItem("jhomar_hvca_cart_v4", JSON.stringify(cart));
     }
 
-    function filterByBrandShortcut(brand) {
-      document.getElementById("brandFilter").value = brand;
+    function setGenderFilter(gender) {
+      currentGender = gender;
+      document.querySelectorAll(".gender-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.gender === gender);
+      });
       renderCatalog();
       document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetAllFilters() {
+      currentGender = "Todas";
+      document.querySelectorAll(".gender-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.gender === "Todas");
+      });
       document.getElementById("searchInput").value = "";
       document.getElementById("brandFilter").value = "Todas";
       document.getElementById("styleFilter").value = "Todas";
-      document.getElementById("qualityFilter").value = "Todas";
       document.getElementById("sortFilter").value = "featured";
       renderCatalog();
     }
 
-    function chooseSize(productId, size) {
-      selectedSizes[productId] = size;
+    function chooseSize(itemId, size) {
+      selectedSizes[itemId] = size;
       renderCatalog();
+      renderSpecialGrids();
     }
 
-    // Renderizado Dinámico del Catálogo
+    function buildCardHTML(product) {
+      const genderClass =
+        product.gender === "Hombre" ? "gender-hombre" :
+        product.gender === "Mujer" ? "gender-mujer" : "gender-unisex";
+
+      return `
+        <article class="product-card glass">
+          <div>
+            <div class="card-badges">
+              <span class="badge-brand">${product.brand}</span>
+              <span class="badge-gender ${genderClass}">${product.gender}</span>
+            </div>
+
+            <div class="card-img-wrap ${product.isCoverPhoto ? "photo-cover" : ""}" onclick="openProductModal(${product.id})">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+              />
+              ${product.isRealPhoto ? `<span class="stock-real-tag">Stock Tienda</span>` : ""}
+              <span class="terrain-tag">⛰️ ${product.terrainTag}</span>
+            </div>
+
+            <span class="product-style">${product.style}</span>
+            <h3 class="product-name" onclick="openProductModal(${product.id})">${product.name}</h3>
+            <p class="product-desc">${product.description}</p>
+
+            <div class="price-row">
+              <span class="price-current">S/ ${product.price.toFixed(2)}</span>
+              <span class="price-old">S/ ${product.oldPrice.toFixed(2)}</span>
+            </div>
+
+            <div class="sizes-header">
+              <span class="sizes-label">Talla disponible:</span>
+              <button type="button" class="size-guide-link" onclick="openSizeGuide()">Guía de tallas</button>
+            </div>
+            <div class="sizes-grid">
+              ${product.sizes.map(sz => `
+                <button
+                  type="button"
+                  class="size-btn ${selectedSizes[product.id] === sz ? "selected" : ""}"
+                  onclick="chooseSize(${product.id}, '${sz}')"
+                >${sz}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <button type="button" class="btn-add-cart" onclick="addToCart(${product.id})">
+            <span>+ Agregar al Pedido</span>
+          </button>
+        </article>
+      `;
+    }
+
     function renderCatalog() {
       const grid = document.getElementById("productsGrid");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const brandVal = document.getElementById("brandFilter").value;
       const styleVal = document.getElementById("styleFilter").value;
-      const qualityVal = document.getElementById("qualityFilter").value;
       const sortVal = document.getElementById("sortFilter").value;
 
-      let filtered = PRODUCTS.filter(p => {
+      let filtered = SNEAKERS.filter(p => {
+        const matchGender = currentGender === "Todas" || p.gender === currentGender || (currentGender !== "Unisex" && p.gender === "Unisex");
         const matchQuery = !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.terrainTag.toLowerCase().includes(query);
         const matchBrand = brandVal === "Todas" || p.brand === brandVal;
         const matchStyle = styleVal === "Todas" || p.style === styleVal;
-        const matchQuality = qualityVal === "Todas" || p.quality === qualityVal;
-        return matchQuery && matchBrand && matchStyle && matchQuality;
+        return matchGender && matchQuery && matchBrand && matchStyle;
       });
 
       if (sortVal === "price-asc") filtered.sort((a, b) => a.price - b.price);
@@ -1798,70 +2158,23 @@
         grid.innerHTML = `
           <div class="glass" style="grid-column: 1 / -1; border-radius: 22px; padding: 40px; text-align: center;">
             <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 14px;">No encontramos modelos con esa combinación de filtros.</p>
-            <button class="btn-primary" onclick="resetAllFilters()">Ver todo el inventario</button>
+            <button class="btn-primary" onclick="resetAllFilters()">Ver todo el catálogo</button>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(product => {
-        const isOriginal = product.quality === "Original Importada";
-        return `
-          <article class="product-card glass">
-            <div>
-              <div class="card-badges">
-                <span class="badge-brand">${product.brand}</span>
-                <span class="badge-quality ${isOriginal ? "quality-original" : "quality-aaa"}">
-                  ${product.quality}
-                </span>
-              </div>
-
-              <div class="card-img-wrap ${product.isCoverPhoto ? "photo-cover" : ""}" onclick="openProductModal(${product.id})">
-                <img
-                  src="${product.image}"
-                  alt="${product.name}"
-                  loading="lazy"
-                  onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
-                />
-                ${product.isRealPhoto ? `<span class="stock-real-tag">Stock Tienda</span>` : ""}
-                <span class="terrain-tag">⛰️ ${product.terrainTag}</span>
-              </div>
-
-              <span class="product-style">${product.style}</span>
-              <h3 class="product-name" onclick="openProductModal(${product.id})">${product.name}</h3>
-              <p class="product-desc">${product.description}</p>
-
-              <div class="price-row">
-                <span class="price-current">S/ ${product.price.toFixed(2)}</span>
-                <span class="price-old">S/ ${product.oldPrice.toFixed(2)}</span>
-              </div>
-
-              <div class="sizes-header">
-                <span class="sizes-label">Talla (EUR / PE):</span>
-                <button type="button" class="size-guide-link" onclick="openSizeGuide()">Guía de tallas</button>
-              </div>
-              <div class="sizes-grid">
-                ${product.sizes.map(sz => `
-                  <button
-                    type="button"
-                    class="size-btn ${selectedSizes[product.id] === sz ? "selected" : ""}"
-                    onclick="chooseSize(${product.id}, '${sz}')"
-                  >${sz}</button>
-                `).join("")}
-              </div>
-            </div>
-
-            <button type="button" class="btn-add-cart" onclick="addToCart(${product.id})">
-              <span>+ Agregar al Pedido</span>
-            </button>
-          </article>
-        `;
-      }).join("");
+      grid.innerHTML = filtered.map(buildCardHTML).join("");
     }
 
-    // Vista Rápida Detallada
-    function openProductModal(productId) {
-      const p = PRODUCTS.find(item => item.id === productId);
+    function renderSpecialGrids() {
+      document.getElementById("yaulinerasGrid").innerHTML = YAULINERAS.map(buildCardHTML).join("");
+      document.getElementById("polosGrid").innerHTML = POLOS.map(buildCardHTML).join("");
+    }
+
+    // Vista Rápida
+    function openProductModal(itemId) {
+      const p = ALL_ITEMS.find(item => item.id === itemId);
       const modal = document.getElementById("productModal");
       const content = document.getElementById("productModalContent");
 
@@ -1872,13 +2185,13 @@
             <img src="${p.image}" alt="${p.name}" style="max-height:100%; object-fit:contain;" onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';" />
           </div>
           <div>
-            <span class="badge-brand" style="display:inline-block; margin-bottom:8px;">${p.brand} • ${p.style}</span>
-            <h3 style="font-family:var(--font-display); font-size:1.6rem; line-height:1.15; margin-bottom:8px;">${p.name}</h3>
-            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--accent-ichu); margin-bottom:10px;">
+            <span class="badge-brand" style="display:inline-block; margin-bottom:8px;">${p.brand} • ${p.gender} • ${p.style}</span>
+            <h3 style="font-family:var(--font-display); font-size:1.55rem; line-height:1.15; margin-bottom:8px;">${p.name}</h3>
+            <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:700; color:var(--accent-ichu); margin-bottom:10px;">
               S/ ${p.price.toFixed(2)} <span style="font-size:0.9rem; color:var(--text-muted); text-decoration:line-through; font-weight:400;">S/ ${p.oldPrice.toFixed(2)}</span>
             </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">${p.description}</p>
-            <p style="font-size:0.78rem; color:var(--accent-choclococha); margin-bottom:14px;">📍 Disponible para probarte en <strong>Av. Celestino Manchego Muñoz 455</strong></p>
+            <p style="font-size:0.78rem; color:var(--accent-choclococha); margin-bottom:14px;">📍 Disponible en <strong>Av. Celestino Manchego Muñoz 455, Huancavelica</strong></p>
             <div class="sizes-grid" style="margin-bottom:18px;">
               ${p.sizes.map(sz => `
                 <button type="button" class="size-btn ${selectedSizes[p.id] === sz ? "selected" : ""}" onclick="chooseSize(${p.id}, '${sz}'); openProductModal(${p.id})">${sz}</button>
@@ -1891,23 +2204,19 @@
       modal.classList.add("open");
     }
 
-    function closeProductModal() {
-      document.getElementById("productModal").classList.remove("open");
+    function closeProductModal() { document.getElementById("productModal").classList.remove("open"); }
+    function openSizeGuide() { document.getElementById("sizeGuideModal").classList.add("open"); }
+    function closeSizeGuide() { document.getElementById("sizeGuideModal").classList.remove("open"); }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
     }
 
-    function openSizeGuide() {
-      document.getElementById("sizeGuideModal").classList.add("open");
-    }
-
-    function closeSizeGuide() {
-      document.getElementById("sizeGuideModal").classList.remove("open");
-    }
-
-    // Lógica del Carrito
-    function addToCart(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      const size = selectedSizes[productId];
-      const existing = cart.find(item => item.id === productId && item.size === size);
+    // Carrito
+    function addToCart(itemId) {
+      const product = ALL_ITEMS.find(p => p.id === itemId);
+      const size = selectedSizes[itemId];
+      const existing = cart.find(item => item.id === itemId && item.size === size);
 
       if (existing) {
         existing.qty += 1;
@@ -1915,8 +2224,8 @@
         cart.push({
           id: product.id,
           brand: product.brand,
+          gender: product.gender,
           name: product.name,
-          quality: product.quality,
           price: product.price,
           image: product.image,
           size: size,
@@ -1931,9 +2240,7 @@
 
     function updateItemQty(index, delta) {
       cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      if (cart[index].qty <= 0) cart.splice(index, 1);
       persistCart();
       renderCart();
     }
@@ -1959,7 +2266,7 @@
         container.innerHTML = `
           <div style="text-align:center; padding: 48px 16px; color: var(--text-muted);">
             <p style="font-size:0.95rem; margin-bottom:6px; color:var(--text-secondary); font-weight:600;">Tu carrito está vacío</p>
-            <p style="font-size:0.8rem;">Elige tus zapatillas y recógelas en <strong>Av. Celestino Manchego Muñoz 455</strong> o pídelas por delivery / envío Shalom o Yuri.</p>
+            <p style="font-size:0.8rem;">Agrega zapatillas de Hombre/Mujer, Yaulineras de fútbol o Polos Nike y Adidas.</p>
           </div>
         `;
         return;
@@ -1969,7 +2276,7 @@
         <div class="cart-item">
           <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';" />
           <div style="flex:1; min-width:0;">
-            <span style="font-size:0.66rem; font-weight:800; color:var(--accent-choclococha); text-transform:uppercase;">${item.brand} • ${item.quality}</span>
+            <span style="font-size:0.66rem; font-weight:800; color:var(--accent-choclococha); text-transform:uppercase;">${item.brand} • ${item.gender}</span>
             <h4 style="font-size:0.88rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</h4>
             <p style="font-size:0.75rem; color:var(--text-secondary);">Talla: <strong>${item.size}</strong> | Unit: S/ ${item.price.toFixed(2)}</p>
             <div class="qty-controls">
@@ -2002,10 +2309,9 @@
       selectedPayment = method;
     }
 
-    // Checkout Omnicanal hacia WhatsApp
     function sendOrderToWhatsApp() {
       if (cart.length === 0) {
-        showToast("⚠️ Agrega al menos un par de zapatillas primero");
+        showToast("⚠️ Agrega al menos un producto primero");
         return;
       }
 
@@ -2013,7 +2319,7 @@
       const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
       const itemsSummary = cart.map((item, i) =>
-        `${i + 1}. *${item.brand} ${item.name}*\n   • Calidad: ${item.quality}\n   • Talla: ${item.size} | Cant: ${item.qty} | Subtotal: S/ ${(item.price * item.qty).toFixed(2)}`
+        `${i + 1}. *${item.brand} ${item.name}* (${item.gender})\n   • Talla: ${item.size} | Cant: ${item.qty} | Subtotal: S/ ${(item.price * item.qty).toFixed(2)}`
       ).join("\n\n");
 
       const message =
@@ -2024,8 +2330,7 @@
         `💰 *TOTAL A PAGAR:* *S/ ${total.toFixed(2)}*\n\n` +
         `Quedo atento a su confirmación. ¡Muchas gracias!`;
 
-      const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappURL, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     }
 
     function showToast(text) {
@@ -2035,8 +2340,8 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    // Inicialización
     renderCatalog();
+    renderSpecialGrids();
     renderCart();
   </script>
 </body>
